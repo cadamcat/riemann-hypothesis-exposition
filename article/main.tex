@@ -15,10 +15,11 @@
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta,fit}
 \usepackage{booktabs,tabularx,longtable,array}
-\usepackage{placeins}
+\usepackage[section]{placeins}
 \usepackage{float}
 \usepackage[hidelinks]{hyperref}
 \usepackage{url}
+\usepackage{xurl}   % long Lean paths may break at any character
 \urlstyle{tt}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage{enumitem}
@@ -26,7 +27,8 @@
 \usepackage{microtype}
 
 % ---- Lean references (all checked by tools/leanquotes.py check) ----
-\newcommand{\lean}[1]{\nolinkurl{#1}}                 % a declaration name of the tree
+% The November tree (alpo.ge archive of 20 November 2026)
+\newcommand{\lean}[1]{\nolinkurl{#1}}                 % a declaration name of the November tree
 \newcommand{\mathlib}[1]{\nolinkurl{#1}}              % a Mathlib name (not checked)
 \newcommand{\leanloc}[2]{\nolinkurl{#1:#2}}           % file:line that starts a declaration
 \newcommand{\leanlocx}[2]{\nolinkurl{#1:#2}}          % file:line inside a declaration
@@ -34,62 +36,118 @@
   \edef\lqfile{\directlua{tex.sprint(-2, (string.gsub("\luaescapestring{\detokenize{#1}}", "[.]", "-")))}}%
   \par\smallskip\noindent{\scriptsize\sffamily Source: \input{quotes/\lqfile.loc.tex}}%
   \VerbatimInput{quotes/\lqfile.lean}\smallskip}
+% The readable edition (project 14-l-function-zeros of AndrewVSutherland/alpoge-anon-claude, commit d4095ece)
+\newcommand{\rlean}[1]{\nolinkurl{#1}}                % a declaration name of the edition's project 14
+\newcommand{\rloc}[2]{\nolinkurl{#1:#2}}              % file:line that starts a declaration
+\newcommand{\rlocx}[2]{\nolinkurl{#1:#2}}             % file:line inside a declaration
+\newcommand{\rlocs}[2]{\nolinkurl{#1:#2}}             % as \rloc, path relative to 14-l-function-zeros/src/
+% file name of an edition quote: dots become '-', capitals are marked with '+' (case-insensitive file systems)
+\newcommand{\rquote}[1]{%
+  \edef\lqfile{\directlua{tex.sprint(-2, (string.gsub((string.gsub("\luaescapestring{\detokenize{#1}}", "[.]", "-")), "[A-Z]", function(c) return "+" .. c end)))}}%
+  \par\smallskip\noindent{\scriptsize\sffamily Source (readable edition): \input{quotes/re-\lqfile.loc.tex}}%
+  \VerbatimInput{quotes/re-\lqfile.lean}\smallskip}
+% The two rewritings: lsernau/abc-lean at commit 6b1a33c1 and lsernau/grh-lean at commit 72fead10.
+% Paths are relative to the repository and start with abc-lean/ or grh-lean/.
+\newcommand{\alean}[1]{\nolinkurl{#1}}                % a declaration name of abc-lean
+\newcommand{\aloc}[2]{\nolinkurl{#1:#2}}              % file:line that starts a declaration
+\newcommand{\alocx}[2]{\nolinkurl{#1:#2}}             % file:line inside a declaration, or of a comment or README
+\newcommand{\alocs}[2]{\nolinkurl{#1:#2}}             % as \alocx, path relative to abc-lean/src/
+\newcommand{\alocd}[2]{\nolinkurl{#1:#2}}             % as \aloc, path relative to abc-lean/src/
+\newcommand{\glean}[1]{\nolinkurl{#1}}                % the same for grh-lean
+\newcommand{\gloc}[2]{\nolinkurl{#1:#2}}
+\newcommand{\glocx}[2]{\nolinkurl{#1:#2}}
+\newcommand{\glocs}[2]{\nolinkurl{#1:#2}}             % path relative to grh-lean/grh/src/
+\newcommand{\glocd}[2]{\nolinkurl{#1:#2}}             % as \gloc, path relative to grh-lean/grh/src/
+\newcommand{\rwquote}[3]{% #1 file prefix, #2 heading, #3 name
+  \edef\lqfile{\directlua{tex.sprint(-2, (string.gsub((string.gsub("\luaescapestring{\detokenize{#3}}", "[.]", "-")), "[A-Z]", function(c) return "+" .. c end)))}}%
+  \par\smallskip\noindent{\scriptsize\sffamily Source (#2): \input{quotes/#1\lqfile.loc.tex}}%
+  \VerbatimInput{quotes/#1\lqfile.lean}\smallskip}
+\newcommand{\aquote}[1]{\rwquote{abc-}{abc-lean}{#1}}
+\newcommand{\gquote}[1]{\rwquote{grh-}{grh-lean}{#1}}
 
 % ---- status labels ----
 \definecolor{tagc}{RGB}{40,90,150}
 \newcommand{\sttag}[1]{{\color{tagc}\textsf{\small[#1]}}}
-\newcommand{\stc}[1]{\sttag{classical}~\cite{#1}}
+\newcommand{\stc}[1]{\sttag{classical}~\cite{#1}}                       % classical, with citation
 \newcommand{\stcs}{\sttag{classical, standard}}
-\newcommand{\stl}[2]{\sttag{Lean: \leanloc{#1}{#2}}}
-\newcommand{\stlx}[2]{\sttag{Lean: \leanlocx{#1}{#2}}}
-\newcommand{\sta}[1]{\sttag{remark, item #1}}
-\newcommand{\stad}{\sttag{remark}}
+\newcommand{\sta}[1]{\sttag{author's claim, remark item #1}}            % the author's note
+\newcommand{\stad}{\sttag{author's claim, remark}}
+\newcommand{\stl}[2]{\sttag{stated in the Lean source: \leanloc{#1}{#2}}}      % November tree
+\newcommand{\stlx}[2]{\sttag{stated in the Lean source: \leanlocx{#1}{#2}}}
+\newcommand{\strl}[2]{\sttag{stated in the Lean source: \rloc{#1}{#2}}}        % readable edition
+\newcommand{\strlx}[2]{\sttag{stated in the Lean source: \rlocx{#1}{#2}}}
+\newcommand{\stal}[2]{\sttag{stated in the Lean source: \aloc{#1}{#2}}}         % abc-lean
+\newcommand{\stalx}[2]{\sttag{stated in the Lean source: \alocx{#1}{#2}}}
+\newcommand{\stgl}[2]{\sttag{stated in the Lean source: \gloc{#1}{#2}}}         % grh-lean
+\newcommand{\stald}[2]{\sttag{stated in the Lean source: \alocd{#1}{#2}}}       % relative paths
+\newcommand{\stgld}[2]{\sttag{stated in the Lean source: \glocd{#1}{#2}}}
+\newcommand{\stglx}[2]{\sttag{stated in the Lean source: \glocx{#1}{#2}}}
+\newcommand{\staa}[2]{\sttag{author's claim: \alocx{#1}{#2}}}                  % a comment or README line of abc-lean
+\newcommand{\stga}[2]{\sttag{author's claim: \glocx{#1}{#2}}}                  % the same for grh-lean
+\newcommand{\staas}[2]{\sttag{author's claim: \alocs{#1}{#2}}}                 % path relative to abc-lean/src/
+\newcommand{\stgas}[2]{\sttag{author's claim: \glocs{#1}{#2}}}                 % path relative to grh-lean/grh/src/
+\newcommand{\str}[1]{\sttag{reported by the checker}~\cite{#1}}          % a verification record
+\newcommand{\stus}{\sttag{proved in Lean, built and axiom-checked by us}}
 \newcommand{\sti}{\sttag{interpretation}}
 
 \theoremstyle{definition}
 \newtheorem{statement}{Statement}[section]
+\newtheorem{step}{Step}
+\renewcommand{\thestep}{\arabic{step}}
 \theoremstyle{remark}
 \newtheorem*{note}{Note}
 
-\title{How the alpo.ge Lean source states a proof of the Riemann hypothesis:\\
-an annotated map of its architecture}
+\title{The Alpöge--Claude and Alpöge--Anonymous--Claude\\ Lean proofs of the Riemann hypothesis:
+an annotated map,\\ and the main line step by step}
 \author{Yao Xu}
-\date{Version 1.2.0, 21 November 2026}
+\date{Version 1.3, 24 December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-A Lean~4 source tree of 175{,}187 files, published with a four-page note in November 2026,
-contains a certified proof of a theorem \lean{riemannHypothesis} whose type is Mathlib's proposition
-\mathlib{RiemannHypothesis}. This article explains, from the source text, how that theorem is
-assembled. Short classical reductions bring the five exported theorems down to one proposition:
-every Dirichlet $L$-function is non-zero on $\operatorname{Re}s>\tfrac12$, except at $s=1$ for
-principal characters. The source links a one-sided bound for a weighted prime sum on sparse windows
-of scales to zero-freeness, by a Landau-type criterion. Its arithmetic inputs include
-Galois-cohomology length bounds over cyclotomic fields and declarations on Galois representations
-attached to polarized regular algebraic cuspidal representations over CM fields, a form of the
-local Langlands correspondence for $\mathrm{GL}_n$, and global theta lifts between unitary groups in
-a stable range. Every claim below carries a source and a
-status label, and a script extracts the Lean statements quoted from the alpo.ge source tree. The
-Lean FRO and the Mathlib Initiative certify the proof of \lean{riemannHypothesis} as correct,
-statement and proof, and independent checkers accept it (\S\ref{sec:verification}). What remains
-is the mathematical community's reading and explanation of the argument.
+Two Lean~4 developments contain machine-checked proofs that imply the Riemann hypothesis, and each has
+a shorter rewriting. The first, the Alpöge--Claude proof, is a tree of 175{,}187 files that L.~Alpöge
+published with a four-page note in November 2026; it proves Mathlib's \mathlib{RiemannHypothesis} and the
+generalized Riemann hypothesis for Dirichlet $L$-functions. The second, the Alpöge--Anonymous--Claude
+Lean proofs, was released in December 2026 (original source copyright L.~Alpöge) and published in a
+readable edition by A.~V.~Sutherland; it proves the extended Riemann hypothesis: for every number field
+$F$, all non-trivial zeros of the Dedekind zeta function $\zeta_F$ lie on the critical line. Every
+reported check of the four developments that reached a verdict accepted; for the November tree, two
+checker builds bundled with a later Lean declined its export, which the record says is not a rejection.
+MathDB's evidence review records the Riemann hypothesis as solved on the strength of the November proof,
+and notes that no settled conventional account of why the claimed proof works exists yet. This version
+gives, as far as the sources allow, such an account for the December proof, which also implies the
+Riemann hypothesis: its main line step by step, with a status label on every step and a map to the Lean
+declarations, and its core as the shorter rewriting \texttt{abc-lean} states it. The outer steps are
+classical: Hecke's functional equation, passage to a Galois closure, Frobenius-weighted prime sums, and a
+criterion by which one-sided bounds with a power saving on those sums (a saving $x^{-\delta}$ for every
+$\delta<\frac12$ in project~14, an error $\sqrt X\log X$ in the rewriting) give the zero-free half-plane, which in
+the rewriting is Bombieri's averaging with Landau's theorem. In the rewriting the core is an inequality
+of Castelnuovo--Severi type for primes, which we read as a one-sided form of Weil's positivity criterion,
+proved by bounding one sum of heights above by size and below by divisibility at the primes. The space on
+which these heights live is not constructed explicitly, and for it, and for the core of project~14, we
+can give statements but no conventional counterpart. For the core of the November proof there is still
+no such account; its rewriting is compared with it. The map of the November tree from earlier versions is
+kept, and the status section is brought up to date.
 \end{abstract}
 
 \tableofcontents
 
 \input{sections/01-general}
 \input{sections/02-reading}
-\input{sections/03-top}
-\input{sections/04-architecture}
-\input{sections/05-analytic}
-\input{sections/06-window}
-\input{sections/07-automorphic}
-\input{sections/08-connection}
-\input{sections/09-remark}
-\input{sections/10-verification}
-\input{sections/11-sources}
+\input{sections/03-status}
+\input{sections/04-mainline}
+\input{sections/05-map}
+\input{sections/06-top}
+\input{sections/07-architecture}
+\input{sections/08-analytic}
+\input{sections/09-window}
+\input{sections/10-automorphic}
+\input{sections/11-connection}
+\input{sections/12-remark}
+\input{sections/13-compare}
+\input{sections/14-sources}
 
 \appendix
 \input{sections/A-method}

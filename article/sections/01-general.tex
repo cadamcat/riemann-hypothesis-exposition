@@ -7,44 +7,66 @@ $\operatorname{Li}(x)=\int_2^x dt/\log t$ by a constant times $\sqrt{x}\log x$ f
 Riemann reformulated the question in 1859 in terms of a function $\zeta(s)$ of a
 complex variable: the error is governed by the points where $\zeta$ vanishes, and the hypothesis
 says that all of its non-obvious zeros lie on one vertical line, $\operatorname{Re}s=\tfrac12$.
-Its generalization to Dirichlet $L$-functions controls primes in arithmetic progressions in the
-same way.
+Its generalizations make the same claim for the $L$-functions that count primes in arithmetic
+progressions (Dirichlet $L$-functions) and for the zeta functions of number fields (Dedekind zeta
+functions), the systems of numbers obtained from the rationals by adjoining roots of polynomials.
 
-In November 2026 a short note \cite{remark} reported the author's claim to have proved both
+In November 2026 a short note \cite{remark} reported the author's claim to have proved the first two
 statements and linked to Lean~4 source for the argument \cite{alpotree,lean4}. Lean is a proof
-assistant: a program that checks proof terms against its rules and the axioms they use. The Lean
-source contains a line that
-asserts the Riemann hypothesis, in exactly the form used by Lean's standard mathematical library
-Mathlib \cite{mathlib2020}, together with about 175{,}000 files of supporting mathematics.
+assistant: a program that checks proof terms against its rules and the axioms they use. That source
+contains a line that asserts the Riemann hypothesis, in exactly the form used by Lean's standard
+mathematical library Mathlib \cite{mathlib2020}, together with about 175{,}000 files of supporting
+mathematics. In December 2026 the same author announced 41 further statements, among them the
+extended Riemann hypothesis for the zeta functions of all number fields, and Lean proofs of them
+were released, the Alpöge--Anonymous--Claude Lean proofs; a readable edition of those proofs was
+published on 16--19 December \cite{edition,alpostatements}. The extended hypothesis contains the Riemann hypothesis as the case of
+the rational numbers.
 
 Two questions follow, and this article keeps them apart.
 \begin{enumerate}
-\item \emph{Does the program accept the proof?} This is a mechanical check. The theorem has a Lean
-  proof that the Lean FRO and the Mathlib Initiative certify as correct, statement and proof, and
-  that independent checkers accept (\S\ref{sec:verification}). That the theorem states the classical
-  hypothesis is addressed by two of their criteria: experts vetted Mathlib's definition, and two
-  tools confirm that the theorem proved is exactly Mathlib's statement. \S\ref{sec:verification}
-  also reports an independent check through divisor-sum inequalities.
-\item \emph{What is the argument?} The source is far too large to read line by line. This article
-  maps the statements and proof bodies supplied in the source, explains what the statements say,
-  and traces how the main pieces connect. What remains is the mathematical community's reading and
-  explanation of the argument.
+\item \emph{Does the program accept the proofs?} This is a mechanical check, and it is settled. For
+  the November source the Lean FRO and the Mathlib Initiative certified the statement and the proof,
+  and in an independent verification record every check that reached a verdict accepted (two checker
+  builds bundled with a later Lean declined the export, which the record says is not a rejection); a
+  separate record reports a second, shorter Lean proof of the same statements
+  (\texttt{lsernau/grh-lean}). For the December proofs, the readable edition's verification reports
+  that every check of every target passed, and so does the record of a shorter rewriting of them
+  (\texttt{lsernau/abc-lean}), which proves Mathlib's statement directly (\S\ref{sec:status}). MathDB's evidence review records the
+  Riemann hypothesis as solved, on the strength of the November proof.
+\item \emph{What is the argument?} The sources are far too large to read line by line, and we know of
+  no account of the December proofs by their authors; the shorter rewriting explains its own version
+  of the argument in comments on its files. MathDB's review notes that the public expositions
+  ``do not provide a settled conventional account of why the claimed proof establishes the
+  theorem''; the claim it refers to is the November one. The December proof also implies the Riemann
+  hypothesis; \S\ref{sec:mainline} supplies as much of such an account as we can for the readable
+  edition's proof of the extended Riemann hypothesis, step by step, reads its core through the
+  rewriting (\S\ref{sec:rewriting}), and \S\ref{sec:map} maps each step to the Lean declarations. The earlier map of the November source is kept
+  (\S\S\ref{sec:top}--\ref{sec:remark}), and \S\ref{sec:compare} compares the two.
 \end{enumerate}
 
-In outline the argument runs as follows. The reductions in the source lead to the assertion that no
-Dirichlet $L$-function vanishes on $\operatorname{Re}s>\tfrac12$, with $s=1$ excluded for principal
-characters (where these $L$-functions have a pole). To exclude such zeros, the source bounds a weighted count of primes on a sequence of
-ever-larger ranges of numbers (``windows''), and uses a classical positivity principle that turns a
-one-sided bound of size $\sqrt{x}$ into the absence of zeros. The bound on the prime count in turn
-is reduced to bounds on certain finite groups attached to cyclotomic fields (the fields generated by
-roots of unity), and the source derives those bounds from statements modelled on some of the
-deepest theorems of modern number theory: the correspondence between automorphic representations and Galois representations, and the
-``theta correspondence'', which transports automorphic forms between groups of different sizes. For
-a von Mangoldt sum of length $X$, the note suggests a chain of about $\sqrt{X}$ theta lifts, each
-mimicking the ``multiplicity'' in Stepanov's elementary proof of the Riemann hypothesis for curves
-over finite fields \sttag{remark, p.~1 and item 8} \stc{bombieri-stepanov}.
+In outline, the December argument runs as follows (\S\ref{sec:mainline}). The functional equation of
+a number field's zeta function, a classical theorem of Hecke, reduces the claim to showing that the
+function has no zeros to the right of the critical line. Every number field sits inside a Galois
+extension of the rationals, where primes can be sorted by their ``Frobenius element'', a symmetry
+attached to each prime. A Landau-type positivity argument shows that it is enough to bound certain
+weighted counts of the primes in each Frobenius class from above, with an error that decays like a
+power of the length of the count. The core of the proof establishes that one-sided bound. It does so
+inside a new axiomatic framework, an ``arithmetic Gaussian geometry'' with an Arakelov-type degree,
+that the source shares with its proofs of the other forty statements. In the shorter rewriting the
+core is an inequality modelled on the one Weil used for curves over finite fields, the
+Castelnuovo--Severi inequality: it bounds the primes in each Frobenius class by a product of two
+``degrees'' of a test function, and it is proved by bounding one quantity, a height, from above by a
+size and from below by divisibility at the primes. The outer steps are classical. For the rewriting's core we can now give the shape of the argument in conventional terms, but not
+the objects it works on, which are not constructed explicitly; for project~14's core we can still give
+only its statements, and we have not checked whether it is the rewriting's argument.
 
-Each statement in this article carries a label saying where it comes from: a published theorem
-(\sttag{classical}); a location in the Lean source (\sttag{Lean}: stated in the source; the proof is
-certified as reported in \S\ref{sec:verification}); the author's own description in
-the note (\sttag{remark}); or our reading of the source (\sttag{interpretation}).
+For the November argument, the author's note suggests a chain of about $\sqrt{X}$ theta lifts for a
+von Mangoldt sum of length $X$, each mimicking the ``multiplicity'' in Stepanov's elementary proof
+of the Riemann hypothesis for curves over finite fields \sttag{author's claim, remark p.~1 and item 8}
+\stc{bombieri-stepanov}; \S\S\ref{sec:top}--\ref{sec:connection} map that source, and its shorter
+rewriting takes between $\sqrt x$ and $2\sqrt x$ lifts at scale $x$ (\S\ref{sec:rewritings}).
+
+Each statement in this article carries a label saying where it comes from (\S\ref{sec:reading}): a
+published theorem (\sttag{classical}); the author's own description (\sttag{author's claim}); a
+location in one of the Lean sources (\sttag{stated in the Lean source}); a published verification
+record (\sttag{reported by the checker}); or our reading (\sttag{interpretation}).

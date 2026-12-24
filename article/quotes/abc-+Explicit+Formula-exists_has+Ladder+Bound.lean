@@ -1,0 +1,3 @@
+theorem exists_hasLadderBound [IsGalois ℚ L] [Fact (IsSquare (-1 : L))] :
+    ∃ q > (1 : ℝ), ∃ Q : ℕ, (2 * q) ^ 2 ≤ Q ∧
+      HasLadderBound (log (2 * q)) (primeError L Q q) := …

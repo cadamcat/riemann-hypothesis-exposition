@@ -1,0 +1,198 @@
+\section{From the steps to the Lean declarations}\label{sec:map}
+
+Table~\ref{tab:map} lists, for each step of \S\ref{sec:mainline}, the declarations of project
+\texttt{14-l-function-zeros} that state and prove it, with the line at which each declaration starts.
+Names are those of the readable edition; many are machine-made and are given only to locate the
+declarations \cite{edition}. The third column describes each declaration by its type and its use. Every
+name and location is checked by script against the edition at commit \texttt{d4095ece}
+(Appendix~\ref{app:method}). All paths in the table begin with \texttt{14-l-function-zeros/src/}, which
+the table omits. Figure~\ref{fig:remain} in \S\ref{sec:mainline} shows how the steps fit together.
+
+{\small
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}p{0.6cm}p{7.3cm}p{6.6cm}@{}}
+\caption{The main line of the readable edition's proof, step by step.}\label{tab:map}\\
+\toprule
+Step & Declaration, and the file and line where it starts & What it states or does\\
+\midrule\endfirsthead
+\toprule
+Step & Declaration, and the file and line where it starts & What it states or does\\
+\midrule\endhead
+1 & \rlean{ExtendedRiemannHypothesis.Statement}\newline
+  \rlocs{Statements/ExtendedRiemannHypothesis.lean}{8}
+  & the published statement (def), copied unchanged except for the placeholder\\
+1 & \rlean{ExtendedRiemannHypothesisProofB.statement_eq_proof_type}\newline
+  \rlocs{Statements/ExtendedRiemannHypothesisProvedB.lean}{8}
+  & the published statement equals \rlean{ArtinLSeries.NumberFieldDifferentiableCondition_3} by \texttt{rfl}\\
+1 & \rlean{ExtendedRiemannHypothesisProofB.theoremProved}\newline
+  \rlocs{Statements/ExtendedRiemannHypothesisProvedB.lean}{10}
+  & the checked target\\
+1 & \rlean{ArtinLSeries.RepresentationGalTheory.extendedRiemannHypothesis}\newline
+  \rlocs{P/ArtinLFunctions/ArtinHolomorphy/ExtendedRiemannHypothesis.lean}{11}
+  & applies Step 3 to the suppliers of Steps 2 and 4\\
+2 & \rlean{ArtinLSeries.NumberFieldDifferentiableCondition_2}\newline
+  \rlocs{P/ArtinLFunctions/ArtinHolomorphy/Coeff.lean}{55}
+  & def: $\xi_K$ entire, $\xi_K(1-s)=\xi_K(s)$, $\xi_K=s(s-1)|d_K|^{s/2}\Gamma_{\mathbb R}^{r_1}\Gamma_{\mathbb C}^{r_2}\zeta_K$ on $\operatorname{Re}s>1$\\
+2 & \rlean{DeductionImpl.mvPolynomialMatrix.discrIdentity},
+  \rlean{DeductionImpl.discrIdentity}\newline
+  \rlocs{P/ArtinLFunctions/ArtinHolomorphy/Deduction.lean}{36},\newline
+  \rlocs{P/ClassFieldTheory/LSeriesContinuation/DiscrIdentity.lean}{9}
+  & forwarding theorems\\
+2 & \rlean{DeductionImpl.LSeriesContinuation.discrIdentity_5}\newline
+  \rlocs{P/ClassFieldTheory/LSeriesContinuation/DiscrIdentity2.lean}{54}
+  & Hecke's functional equation, for every number field\\
+3 & \rlean{ZeroFreeHalfPlane.HasZeroFreeRegularizedZetaContinuation}\newline
+  \rlocs{P/ClassFieldTheory/RiemannHypothesisReductions/HasZeroFreeRegularizedZetaContinuation.lean}{11}
+  & def: $(s-1)\zeta_K$ agrees with a function holomorphic and zero-free on $\operatorname{Re}s>\sigma_0$\\
+3 & \rlean{ZeroFreeHalfPlane.AllRegularizedZetaZeroFreeRightOfHalf}\newline
+  \rlocs{P/ClassFieldTheory/RiemannHypothesisReductions/HasZeroFreeRegularizedZetaContinuation.lean}{16}
+  & def: the same with $\sigma_0=\frac12$, for every $K$\\
+3 & \rlean{ArtinLSeries.extendedRiemannHypothesis_2}\newline
+  \rlocs{P/ArtinLFunctions/GaloisRepresentations/ExtendedRiemannHypothesis.lean}{72}
+  & Step 2 and Step 3's hypothesis imply the statement\\
+3 & \rlean{ArtinLSeries.FiniteDimensionalSubalgebraCondition.extendedRiemannHypothesis}\newline
+  \rlocs{P/ArtinLFunctions/GaloisRepresentations/ExtendedRiemannHypothesis2.lean}{66}
+  & its proof: identity theorem and functional equation\\
+4 & \rlean{ZeroFreeHalfPlane.all_regularizedZeta_zeroFree_rightOfHalf}\newline
+  \rlocs{P/GaloisGaussianGeometry/BaseGeometryExistence/GaloisPrimeEstimateInputs.lean}{17}
+  & Step 3's hypothesis, unconditionally: the conditional form applied to Step 9\\
+4 & \rlean{ZeroFreeHalfPlane.Field.QuantitativeImpl.all_regularizedZeta_zeroFree_of_primeEstimateInputs}\newline
+  \rlocs{P/GaloisPrimeEstimates/ArithmeticDegree/ArithDegree.lean}{34}
+  & the input bundle implies Step 3's hypothesis, through Steps 5--8\\
+4 & \rlean{ZeroFreeHalfPlane.all_regularizedZeta_zeroFree_of_galois_bounds}\newline
+  \rlocs{P/GaloisPrimeEstimates/ArithmeticDegree/AllRegularizedZetaZeroFreeOfGaloisBounds.lean}{12}
+  & weighted bounds for every Galois $L$ imply Step 3's hypothesis\\
+4 & \rlean{ZeroFreeHalfPlane.finiteDimensionalMembership_3},
+  \rlean{ZeroFreeHalfPlane.dedekindZetaIdentity_2}\newline
+  \rlocs{P/GaloisPrimeEstimates/ArithmeticDegree/Ideal.lean}{39}, \rlocs{P/GaloisPrimeEstimates/ArithmeticDegree/Ideal.lean}{28}
+  & every $K$ embeds in a Galois closure; $\zeta_K$ is an isomorphism invariant\\
+4 & \rlean{ZeroFreeHalfPlane.frobeniusWeight},
+  \rlean{ZeroFreeHalfPlane.identityFrobeniusPrimes}\newline
+  \rlocs{P/GaloisPrimeEstimates/FrobeniusPrimeSums/FrobeniusWeight.lean}{50}, \rlocs{P/GaloisPrimeEstimates/FrobeniusPrimeSums/FrobeniusWeight.lean}{57}
+  & defs: the weights $\mathrm{sh}_c(p)$; the primes split completely in $L$\\
+4 & \rlean{ZeroFreeHalfPlane.cardIdealEqFinrank_2}\newline
+  \rlocs{P/GaloisPrimeEstimates/FrobeniusPrimeSums/CardIdealEqFinrank.lean}{37}
+  & primes of norm $p$ of $K=L^H$ in terms of the weights\\
+5 & \rlean{ZeroFreeHalfPlane.WeightedPrimeSumBound}\newline
+  \rlocs{P/GaloisPrimeEstimates/FrobeniusPrimeSums/FrobeniusWeight.lean}{27}
+  & def: the one-sided weighted prime-sum bound with power saving $\delta$\\
+5 & \rlean{ZeroFreeHalfPlane.regularizedInv}, \rlean{ZeroFreeHalfPlane.regularizedLog}\newline
+  \rlocs{P/GaloisPrimeEstimates/ChebyshevIntegrals/RegularizedInv.lean}{12}, \rlocs{P/GaloisPrimeEstimates/ChebyshevIntegrals/RegularizedInv.lean}{15}
+  & defs: the smoothing weight and its integral\\
+5 & \rlean{ZeroFreeHalfPlane.zeroFree_regularizedZeta_of_frobeniusWeightBounds}\newline
+  \rlocs{P/GaloisPrimeEstimates/FrobeniusPrimeSums/ZeroFreeRegularizedZetaOfFrobeniusWeightBounds.lean}{18}
+  & the criterion, for each intermediate field\\
+5 & \rlean{ZeroFreeHalfPlane.toFinsetLog}, \rlean{ZeroFreeHalfPlane.DepBoxCondition}\newline
+  \rlocs{P/GaloisPrimeEstimates/ChebyshevIntegrals/ToFinsetLog.lean}{64}, \rlocs{P/GaloisPrimeEstimates/ChebyshevIntegrals/RegularizedInv.lean}{18}
+  & (a) the summed bound, a condition on $\zeta$\\
+5 & \rlean{ZeroFreeHalfPlane.integrableOnStrictBound_3}, \rlean{ZeroFreeHalfPlane.integrableOnStrictBound_2}\newline
+  \rlocs{P/GaloisPrimeEstimates/ChebyshevLaplaceTransforms/IntegrableOnStrictBound.lean}{127};\newline
+  \rlocs{P/GaloisPrimeEstimates/ChebyshevIntegrals/IntegrableOnStrictBound.lean}{39}
+  & (b), (c) $L^1$ convergence of smoothed Chebyshev integrals, for $\zeta$ and for each class\\
+5 & \rlean{ZeroFreeHalfPlane.differentiableOnEqPrimes}, \rlean{ZeroFreeHalfPlane.differentiableOnEqPrimes_2}\newline
+  \rlocs{P/GaloisPrimeEstimates/FrobeniusPrimeSums/DifferentiableOnEqPrimes.lean}{13};\newline
+  \rlocs{P/GaloisPrimeEstimates/ChebyshevIntegrals/DifferentiableOnEqPrimes.lean}{28}
+  & (d) continuation of the weighted prime Dirichlet series by Laplace transform\\
+5 & \rlean{ZeroFreeHalfPlane.differentiableOnEqExp_2}, \rlean{ZeroFreeHalfPlane.differentiableOnDeriv}\newline
+  \rlocs{P/GaloisPrimeEstimates/FrobeniusPrimeSums/DifferentiableOnEqExp.lean}{15};\newline
+  \rlocs{P/GaloisPrimeEstimates/FrobeniusPrimeSums/DifferentiableOnDeriv.lean}{14}
+  & (e) $\zeta_K=\exp(\text{prime series}+\text{holomorphic})$; holomorphic logarithmic derivative gives zero-freeness\\
+5 & \rlean{ZeroFreeHalfPlane.finrankFinrankPos_21}\newline
+  \rlocs{P/GaloisPrimeEstimates/FrobeniusPrimeSums/AtTopPos.lean}{23}
+  & enough split primes: $\sum 1/q\ge c$ over $q\in[x^A,x^B]$\\
+6 & \rlean{ZeroFreeHalfPlane.TruncatedWeightedPrimeSumBound}\newline
+  \rlocs{P/GaloisPrimeEstimates/FrobeniusPrimeSums/FrobeniusWeight.lean}{34}
+  & def: the truncated bound\\
+6 & \rlean{ZeroFreeHalfPlane.weightedPrimeSumBound_of_truncated}\newline
+  \rlocs{P/GaloisPrimeEstimates/ArithmeticDegree/WeightedPrimeSumBoundOfTruncated.lean}{12}
+  & truncated bound implies the bound\\
+7 & \rlean{ZeroFreeHalfPlane.Field.QuantitativeImpl.lamQuantitativeMaxLt}\newline
+  \rlocs{P/GaloisPrimeEstimates/ArithmeticDegree/ArithDegree.lean}{24}
+  & data for $L$ imply the truncated bound for every $\delta<\frac12$\\
+7 & \rlean{ZeroFreeHalfPlane.Field.QuantitativeImpl.AlgebraMapCondition_11}\newline
+  \rlocs{P/GaloisPrimeEstimates/ArithmeticDegree/GaloisPrimeEstimateInputs.lean}{21}
+  & def: data with arbitrarily large parameter exist\\
+7 & \rlean{ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData}\newline
+  \rlocs{P/RationalPointApproximation/RationalPointSteps/NeZeroSubmoduleZModDigitsData.lean}{14}
+  & structure: the data\\
+7 & \rlean{ZeroFreeHalfPlane.Field.QuantitativeImpl.LamNeZeroCondition},
+  \rlean{ZeroFreeHalfPlane.Field.QuantitativeImpl.NeZeroLogCondition},
+  \rlean{ZeroFreeHalfPlane.Field.QuantitativeImpl.NeZeroMeasurableConditionCondition},
+  \rlean{ZeroFreeHalfPlane.Field.QuantitativeImpl.AlgebraMapLogCondition}\newline
+  \rlocs{P/GaloisPrimeEstimates/TowerConstants/LamNeZeroCondition.lean}{14},\newline
+  \rlocs{P/GaloisPrimeEstimates/TowerConstants/NeZeroLogCondition.lean}{14},\newline
+  \rlocs{P/GaloisPrimeEstimates/ResidueMeasureConditions/AlgebraMapLogCondition.lean}{22},
+  \rlocs{P/GaloisPrimeEstimates/ResidueMeasureConditions/AlgebraMapLogCondition.lean}{29}
+  & defs: the four conditions proved and combined in the proof, each for all data\\
+7 & \rlean{ZeroFreeHalfPlane.Field.QuantitativeImpl.notNonemptyIffEqEmptySumEmpty},
+  \rlean{ZeroFreeHalfPlane.Field.QuantitativeImpl.lamInProof_24},
+  \rlean{ZeroFreeHalfPlane.Field.QuantitativeImpl.hCdefLeRfl},
+  \rlean{ZeroFreeHalfPlane.Field.QuantitativeImpl.coefficientNormInProof_9},
+  \rlean{ZeroFreeHalfPlane.Field.QuantitativeImpl.quantitativeMax}\newline
+  \rlocs{P/LogMeasureWeights/LatticeResidueCounting/NotNonemptyIffEqEmptySumEmpty.lean}{26},\newline
+  \rlocs{P/GaloisPrimeEstimates/TentProfiles/LamHceil.lean}{25},
+  \rlocs{P/GaloisPrimeEstimates/TentProfiles/HCdefLeRfl.lean}{30},\newline
+  \rlocs{P/GaloisPrimeEstimates/ResidueMeasureConditions/CardBound.lean}{84},\newline
+  \rlocs{P/GaloisPrimeEstimates/TowerConstants/QuantitativeMax.lean}{26}
+  & the proofs of the four conditions, which do not use the hypothesis \texttt{hw} (applied in lines 26--29 of the proof of \texttt{lamQuantitativeMaxLt})\\
+7 & \rlean{ZeroFreeHalfPlane.Field.QuantitativeImpl.unfoldIsLittleOLogRpowRpowAtTop}\newline
+  \rlocs{P/GaloisPrimeEstimates/ArithmeticDegree/UnfoldIsLittleOLogRpowRpowAtTop.lean}{21}
+  & the final combination\\
+8 & \rlean{ZeroFreeHalfPlane.Field.QuantitativeImpl.GaloisPrimeEstimateInputs}\newline
+  \rlocs{P/GaloisPrimeEstimates/ArithmeticDegree/GaloisPrimeEstimateInputs.lean}{14}
+  & structure: the five-field input bundle\\
+8 & \rlean{ZeroFreeHalfPlane.Field.QuantitativeImpl.arithDegree}\newline
+  \rlocs{P/GaloisPrimeEstimates/ArithmeticDegree/GaloisPrimeEstimateInputs.lean}{24}
+  & the bundle gives data for every Galois $L$\\
+8 & \rlean{ArithmeticProofFramework.GaussianGeometry}\newline
+  \rlocs{P/Framework/GaussianModelRealization/GaussianModels/GaussianGeometry.lean}{22}
+  & structure: Gaussian geometry over a field\\
+8 & \rlean{ArithmeticProofFramework.ArithmeticGaussianGeometry}\newline
+  \rlocs{P/Framework/GaussianModels/StepRankIntegrals/ArithmeticGaussianGeometry.lean}{26}
+  & structure: arithmetic Gaussian geometry over $\mathbb Q$\\
+8 & \rlean{ArithmeticProofFramework.ArakelovDegree}\newline
+  \rlocs{P/Framework/SubmoduleSystems/LatticeSystemsAndDegrees/ArakelovDegree.lean}{45}
+  & structure: Arakelov degree on such a geometry\\
+8 & \rlean{ArithmeticProofFramework.ArakelovDegree.NumberFieldAlgebraMapCondition}\newline
+  \rlocs{P/Framework/ArakelovDegreeBounds/MapDegreeDefects/ScalarColumnImage.lean}{147}
+  & structure: the ten conditions with a constant $C$\\
+8 & \rlean{ZeroFreeHalfPlane.Field.IsFrobeniusRankInvariant},
+  \rlean{ZeroFreeHalfPlane.PreservesStepJoinsAtPrimes}\newline
+  \rlocs{P/GaloisGaussianGeometry/BaseGeometryExistence/Pair.lean}{52};\newline
+  \rlocs{P/GaloisReductionEstimates/PrimeDigitCones/DigitsCore.lean}{28}
+  & defs: the Frobenius-rank condition; joins of step subspaces preserved locally\\
+8 & \rlean{ZeroFreeHalfPlane.IooCondition},
+  \rlean{ZeroFreeHalfPlane.Field.NumberFieldIsGaloisCondition_4}\newline
+  \rlocs{P/GaloisReductionEstimates/PrimeDigitCones/DigitsCore.lean}{19};\newline
+  \rlocs{P/GaloisGeometryBaseChange/RestrictionOfScalars/NumberFieldIsGaloisCondition.lean}{34}
+  & defs: the parameter conventions; base change to $L$\\
+9 & \rlean{ZeroFreeHalfPlane.Field.QuantitativeImpl.galoisPrimeEstimateInputs}\newline
+  \rlocs{P/GaloisGaussianGeometry/BaseGeometryExistence/GaloisPrimeEstimateInputs.lean}{13}
+  & the bundle, filled with five theorems\\
+9 & \rlean{ZeroFreeHalfPlane.exists_arithmeticGeometry_with_frobenius_and_stepJoins}\newline
+  \rlocs{P/GaloisGaussianGeometry/BaseGeometryExistence/ExistsArithmeticGeometryWithFrobeniusAndStepJoins.lean}{13}
+  & a geometry with both properties exists\\
+9 & \rlean{ArithmeticProofFramework.nonempty_arakelovDegree}\newline
+  \rlocs{P/Framework/SubmoduleSystems/LatticeSystemsAndDegrees/NonemptyArakelovDegree.lean}{14}
+  & every geometry has an Arakelov degree\\
+9 & \rlean{ZeroFreeHalfPlane.ModelCondition.filterLocalBox}\newline
+  \rlocs{P/LocalDegreesAtPrimes/PadicLogBounds/FilterLocalBox.lean}{17}
+  & every Arakelov degree satisfies the conditions with $C=2000$\\
+9 & \rlean{ZeroFreeHalfPlane.existsLift}, \rlean{ZeroFreeHalfPlane.iooCondition}\newline
+  \rlocs{P/GaussianGeometryExistence/Analytic/BinaryGaussianModel.lean}{34}, \rlocs{P/GaussianGeometryExistence/Analytic/BinaryGaussianModel.lean}{28}
+  & the four-field structure of \S\ref{sec:editioncheck}; the parameter conventions\\
+9 & \rlean{ZeroFreeHalfPlane.Field.basisFinrank_5}\newline
+  \rlocs{P/GaloisGeometryBaseChange/RestrictionOfScalars/BasisFinrank.lean}{14}
+  & base change\\
+\bottomrule
+\end{longtable}
+}
+
+\paragraph{Side route.} \rlean{ZeroFreeHalfPlane.valDual}
+(\rloc{14-l-function-zeros/src/P/ArtinLFunctions/ArtinHolomorphy/ValDual.lean}{11}) proves Mathlib's
+\mathlib{RiemannHypothesis} through the conditional theorem \rlean{ZeroFreeHalfPlane.riemannHypothesis}
+(\rloc{14-l-function-zeros/src/P/GaloisPrimeEstimates/TentProfiles/RiemannHypothesis.lean}{31}), which uses the
+$\zeta$-condition of Step~\ref{step:criterion}(a) directly
+(\rlean{ZeroFreeHalfPlane.riemannHypothesis_2},
+\rloc{14-l-function-zeros/src/P/GaloisPrimeEstimates/ChebyshevLaplaceTransforms/RiemannZetaZeroRiemannHypothesis.lean}{107}).
+It is in a file that no proof file imports (\S\ref{sec:editioncheck}).

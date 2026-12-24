@@ -1,0 +1,3 @@
+theorem HasLadderBound.hasOneSidedPrimeBound
+    (h : HasLadderBound (log (2 * q)) (primeError L Q q)) (hq : 1 < q) (hQ : (2 * q) ^ 2 ≤ Q) :
+    HasOneSidedPrimeBound L Q q := …

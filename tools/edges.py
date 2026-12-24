@@ -3,6 +3,8 @@
 Usage:
   python3 -I edges.py build          -> out/edges.tsv  (decl \t referenced project decl)
   python3 -I edges.py cone ROOT      -> out/cone_<ROOT>.txt (BFS depth per declaration)
+Environment: RH_SRC (source root), RH_OUT (index directory under tools/, default out; out-re for the
+readable edition, with RH_SRC=$RE_SRC/src), RH_JOBS (worker processes, default 8).
 Root-level lower-case names resolve only when at least 5 characters long.
 A declaration's text is the span from its line to the next indexed declaration in the same
 file. Identifiers resolve as in show.py (exact dotted/capitalised name, own namespace prefixes,
@@ -16,6 +18,8 @@ from multiprocessing import Pool
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.environ.get('RH_SRC', os.path.normpath(os.path.join(HERE, '../lean/src')))
+OUT = os.path.join(HERE, os.environ.get('RH_OUT', 'out'))   # index directory (out-re for the edition)
+JOBS = int(os.environ.get('RH_JOBS', '8'))
 IDENT = re.compile(r"[A-Za-z_][A-Za-z0-9_'!?ₐ-ₜ₀-₉α-ωΑ-Ω₂]*(?:\.[A-Za-z_][A-Za-z0-9_'!?ₐ-ₜ₀-₉α-ωΑ-Ω₂]*)*")
 NAMES = None
 
@@ -23,7 +27,7 @@ NAMES = None
 def load_names():
     global NAMES
     NAMES = set()
-    for l in open(os.path.join(HERE, 'out/decls.tsv'), encoding='utf-8'):
+    for l in open(os.path.join(OUT, 'decls.tsv'), encoding='utf-8'):
         NAMES.add(l.split('\t', 1)[0])
 
 
@@ -71,12 +75,12 @@ def work(item):
 
 def build():
     per = defaultdict(list)
-    for l in open(os.path.join(HERE, 'out/decls.tsv'), encoding='utf-8'):
+    for l in open(os.path.join(OUT, 'decls.tsv'), encoding='utf-8'):
         full, kind, mod, ln = l.rstrip('\n').split('\t')
         per[mod].append((int(ln), full))
     items = list(per.items())
     n = 0
-    with Pool(8) as pool, open(os.path.join(HERE, 'out/edges.tsv'), 'w') as f:
+    with Pool(JOBS) as pool, open(os.path.join(OUT, 'edges.tsv'), 'w') as f:
         for res in pool.imap_unordered(work, items, chunksize=100):
             for a, b in res:
                 f.write(f'{a}\t{b}\n'); n += 1
@@ -85,7 +89,7 @@ def build():
 
 def cone(root):
     g = defaultdict(list)
-    for l in open(os.path.join(HERE, 'out/edges.tsv'), encoding='utf-8'):
+    for l in open(os.path.join(OUT, 'edges.tsv'), encoding='utf-8'):
         a, b = l.rstrip('\n').split('\t'); g[a].append(b)
     depth = {root: 0}
     q = deque([root])
@@ -94,7 +98,7 @@ def cone(root):
         for y in g[x]:
             if y not in depth:
                 depth[y] = depth[x] + 1; q.append(y)
-    with open(os.path.join(HERE, f'out/cone_{root}.txt'), 'w') as f:
+    with open(os.path.join(OUT, f'cone_{root}.txt'), 'w') as f:
         for k, d in sorted(depth.items(), key=lambda kv: (kv[1], kv[0])):
             f.write(f'{d}\t{k}\n')
     print(len(depth), 'declarations in heuristic cone of', root)

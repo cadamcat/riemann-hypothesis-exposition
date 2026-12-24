@@ -1,0 +1,33 @@
+% Main line of the readable edition's proof of ExtendedRiemannHypothesis (names abbreviated;
+% full names and file:line in Table tab:map).
+% Solid arrow A -> B: the proof of A's theorem applies B's theorem.
+% Dashed arrow A -> B: B's theorem proves the hypothesis of A's theorem (combined where the caption says).
+\begin{tikzpicture}[
+  every node/.style={font=\scriptsize, align=center},
+  box/.style={draw, rounded corners=2pt, inner sep=3pt, minimum height=6mm, text width=6.2cm},
+  sbox/.style={draw, rounded corners=2pt, inner sep=3pt, minimum height=6mm, text width=3.6cm},
+  cls/.style={draw, dashed, rounded corners=2pt, inner sep=3pt, minimum height=6mm, text width=3.6cm},
+  hyp/.style={densely dashed},
+  ->, >={Stealth[length=1.6mm]}, node distance=4mm and 5mm]
+\node[box] (s1) {\textbf{1} Published statement: ERH for every number field\\\texttt{ExtendedRiemannHypothesis.Statement}};
+\node[box, below=of s1] (s3) {\textbf{3} Zero-free continuation of $(s-1)\zeta_K$ to $\operatorname{Re}s>\frac12$ suffices\\\texttt{extendedRiemannHypothesis\_2}};
+\node[cls, right=of s3] (s2) {\textbf{2} Hecke: $\xi_K$ entire, $\xi_K(1-s)=\xi_K(s)$\\\texttt{discrIdentity\_5}\\classical};
+\node[box, below=of s3] (s4) {\textbf{4} Galois closure $L$; Frobenius weights $\mathrm{sh}_c(p)$\\\texttt{all\_regularizedZeta\_zeroFree\_\allowbreak of\_galois\_bounds}};
+\node[box, below=of s4] (s5) {\textbf{5} Landau-type criterion: one-sided weighted bounds $\Rightarrow$ zero-free\\\texttt{zeroFree\_regularizedZeta\_of\_\allowbreak frobeniusWeightBounds}};
+\node[box, below=of s5] (s6) {\textbf{6} Truncation\\\texttt{weightedPrimeSumBound\_of\_truncated}};
+\node[box, below=of s6, fill=black!6] (s7) {\textbf{7} Quantitative core: truncated bound for every Galois $L$\\\texttt{lamQuantitativeMaxLt}};
+\node[box, below=of s7, fill=black!6] (s8) {\textbf{8} Input bundle (five fields) $\Rightarrow$ data for every $L$\\\texttt{arithDegree}, \texttt{GaloisPrimeEstimateInputs}};
+\node[box, below=of s8, fill=black!6] (s9) {\textbf{9} Suppliers: geometry exists; Arakelov degree exists; estimates (2000); parameters; base change\\\texttt{galoisPrimeEstimateInputs}};
+\node[sbox, left=of s5] (d) {(d) Laplace transform\\\texttt{differentiableOnEqPrimes}};
+\node[sbox, below=of d] (a) {(a)--(c) $L^1$ control of smoothed Chebyshev integrals\\\texttt{toFinsetLog}, \texttt{integrable\allowbreak OnStrictBound\_2/\_3}};
+\draw (s1) -- (s3);
+\draw[hyp] (s3) -- (s2);
+\draw[hyp] (s3) -- (s4);
+\draw (s4) -- (s5);
+\draw[hyp] (s5) -- (s6);
+\draw[hyp] (s6) -- (s7);
+\draw[hyp] (s7) -- (s8);
+\draw[hyp] (s8) -- (s9);
+\draw (s5.west) -- (d.east);
+\draw (d) -- (a);
+\end{tikzpicture}

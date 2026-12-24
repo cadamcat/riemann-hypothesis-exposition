@@ -5,8 +5,9 @@ Writes:
   decls.tsv    full_name  kind  module  line   (namespace-resolved, heuristic)
   imports.tsv  module  imported_module
   files.tsv    module  library  lines  is_statement_file
-Heuristics: tracks `namespace X` / `section` / `end` blocks; `_root_.` resets the
-namespace; declaration keywords after modifiers/attributes on the same line.
+Heuristics: tracks `namespace X` / `section` / `end` blocks (including the module system's
+`@[expose] public section` and `public import`); `_root_.` resets the namespace; declaration
+keywords after modifiers/attributes on the same line.
 """
 import os, re, sys
 from multiprocessing import Pool
@@ -16,9 +17,9 @@ DECL = re.compile(
     r'(theorem|lemma|def|abbrev|structure|class|inductive|instance|opaque|axiom|example)\s+'
     r'(?:\([^)]*\)\s*)?([^\s:({\[⦃]+)?')
 NS = re.compile(r'^namespace\s+(\S+)')
-SEC = re.compile(r'^(?:noncomputable\s+)?section\b\s*(\S+)?')
+SEC = re.compile(r'^(?:@\[[^\]]*\]\s*)?(?:(?:public|private|noncomputable)\s+)*section\b\s*(\S+)?')
 END = re.compile(r'^end\b\s*(\S+)?')
-IMP = re.compile(r'^import\s+(\S+)')
+IMP = re.compile(r'^(?:(?:public|meta)\s+)*import\s+(\S+)')
 
 
 def scan(args):

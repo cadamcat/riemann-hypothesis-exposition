@@ -11,3 +11,10 @@ article/*.blg
 article/main.pdf
 __pycache__/
 .DS_Store
+edition/
+tools/out-re/
+bridge/.lake/
+abc-lean/
+grh-lean/
+tools/out-abc/
+tools/out-grh/

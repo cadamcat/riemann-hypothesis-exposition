@@ -1,0 +1,80 @@
+\section{Sources and contributions}\label{sec:sources}
+
+\paragraph{Sources.} The note \cite{remark}; the November tree \cite{alpotree} at the archive hash
+given in \S\ref{sec:reading}; the readable edition \cite{edition} at commit \texttt{d4095ece}, its
+project \texttt{14-l-function-zeros}, its \texttt{README.md}, \texttt{VERIFICATION.md}
+\cite{edition-verification} and \texttt{edits/EDITS.md} \cite{edition-edits}; the two rewritings
+\texttt{lsernau/abc-lean} \cite{abclean} and \texttt{lsernau/grh-lean} \cite{grhlean} at the commits given in
+\S\ref{sec:reading}, which are primary Lean sources; the published statements
+\cite{alpostatements}; Lean~4 \cite{lean4} and Mathlib \cite{mathlib2020}; the literature cited in the
+text. For \S\ref{sec:status}: the MathDB record of the problem \cite{mathdb}, read with other users'
+posts removed; the joint statement of the Lean FRO and the Mathlib Initiative \cite{leanfro-mathlib};
+and the verification records \cite{sutherland-grh,sutherland-shortgrh,sutherland-edition,sutherland-p14,sutherland-further,sutherland-bridges,sutherland-abc},
+read on 24 December 2026. The announcement \cite{vakil-masullo} is the citation for the context
+paragraph of \S\ref{sec:status}; that paragraph reports the announcement's facts as they were given to
+us, and the post itself was not read. The MathDB record's summary cites further reports and an audit;
+we did not read them. No other account of these proofs was consulted: neither expositions, commentary,
+news nor posts. The READMEs and comments of the two rewritings are part of their sources; we report them
+as their authors' claims.
+
+\paragraph{Contributions of this article.}
+\begin{itemize}
+\item \emph{New in this version.} An account of the main line of the readable edition's proof of the
+  extended Riemann hypothesis in nine steps, each with its statement, a conventional explanation where
+  we can give one, and a label (\S\ref{sec:mainline}); in particular, our reading of the one-sided
+  Frobenius-weighted prime-sum bound and of its main term $\frac4{|G|}\log q$, and of how the Lean proof
+  turns one-sided bounds into a zero-free half-plane.
+\item The map from those steps to 65 declarations of the edition, each located at file and line
+  (\S\ref{sec:map}, Table~\ref{tab:map}; Figure~\ref{fig:remain}), and the description by type of the
+  input bundle and of the framework's arithmetic Gaussian geometries and Arakelov degrees.
+\item A reading of the shorter rewriting \texttt{abc-lean}'s proof of the Riemann hypothesis in six
+  stages (\S\ref{sec:rewriting}): its criterion, which we explain conventionally (Bombieri's averaging
+  and Landau's theorem); its core, an inequality of Castelnuovo--Severi type for primes, which we read as
+  a one-sided inequality of the type of Weil's positivity criterion; the proof of that inequality by a
+  height bounded above by size and below by divisibility; and the inputs, by statement. A table sets its
+  steps beside those of project~14 (Table~\ref{tab:rewriting}).
+\item A statement of where the conventional account stops (\S\ref{sec:nocounterpart}): for the
+  rewriting, the space of filtrations with its height and the proofs of the two height bounds; for
+  project~14, the quantitative core and its five suppliers, for which we give statements but no
+  conventional counterpart.
+\item A reading of the main line of the shorter November proof \texttt{grh-lean} from its guide and its
+  top statements, with its number of theta lifts, between $\sqrt x$ and $2\sqrt x$, set beside the note
+  (\S\ref{sec:rewritings}).
+\item The observation that the readable edition is not the November tree under new names (its
+  statement, toolchain and main line from the Galois closure down differ), with a comparison of the two
+  main lines and the one shared piece we found, the functional equation of $\zeta_K$
+  (\S\ref{sec:compare}); and the observation that project~14 contains,
+  in a file outside the checked targets, an unconditional theorem of type \mathlib{RiemannHypothesis}.
+\item A Lean proof, built and axiom-checked by us, that the published extended Riemann hypothesis
+  implies Mathlib's \mathlib{RiemannHypothesis} (\S\ref{sec:ourcheck}).
+\item The status of all four Lean developments, with what was checked, by whom and how, and exactly what
+  we checked ourselves (\S\ref{sec:status}), including a text scan of the two rewritings.
+\item From earlier versions: the map of the November proof from \lean{riemannHypothesis} to its three
+  deep inputs, with each node quoted or cited at file:line (\S\S\ref{sec:top}--\ref{sec:connection},
+  Figure~\ref{fig:top}); the reduction of the five exported theorems to Statement~\ref{st:every}; the
+  account of the literature fields (195 declarations take the structure as an argument, 13 reach its
+  fields); the reading of the analytic half, of the window bound (Statement~\ref{st:vwin}) and of the
+  three deep inputs; and the crosswalk of remark items 1--20 (Table~\ref{tab:remark}), including the
+  finding that the Behrend construction lies outside our estimate of the dependency cone.
+\item The tooling: text indexes of the four sources, reference-graph estimates of the dependency cones
+  of the two proofs, and a script that extracts every quoted statement from the source it is attributed
+  to, checks every citation and the commits of the rewritings, with a failing control
+  (Appendix~\ref{app:method}).
+\end{itemize}
+
+\paragraph{Changes since version 1.2.0.} \S\ref{sec:status} replaces the verification section: it
+reports the final state of the November record (all checks finished), the shorter proof, the December
+release and its readable edition with the checks of project~14, MathDB's evidence review, and exactly
+what we checked ourselves (a text scan and indexes; a build of the November tree that we stopped; a new
+bridge lemma). Sections~\ref{sec:mainline}, \ref{sec:map} and~\ref{sec:compare} are new; in them,
+\S\ref{sec:rewriting} and \S\ref{sec:rewritings} read the two shorter rewritings, and
+\S\ref{sec:abccheck} reports the record of \texttt{abc-lean}. The status
+labels now distinguish six kinds of source (\S\ref{sec:reading}). The title, abstract,
+\S\S\ref{sec:general}--\ref{sec:reading}, this section and Appendix~\ref{app:method} are updated; the map
+of the November tree (\S\S\ref{sec:top}--\ref{sec:remark}) is unchanged apart from its labels and section
+numbers. The film describes version~1.2.
+
+\paragraph{Earlier changes.} Version 1.1.0 added the kernel checks of an independent verification record
+\cite{sutherland}, its Robin--Lagarias check and a context paragraph. Version 1.2.0 added the joint
+statement of the Lean FRO and the Mathlib Initiative \cite{leanfro-mathlib} and the record's update of
+21 November, 12:55 UTC \cite{sutherland-1255}.

@@ -1,0 +1,3 @@
+theorem extendedRiemannHypothesis_entire (K : Type) [Field K] [NumberField K] :
+    ∃ Z : ℂ → ℂ, Differentiable ℂ Z ∧ (∀ s : ℂ, 1 < s.re → Z s = (s - 1) * dedekindZeta K s) ∧
+      ∀ s : ℂ, 0 < s.re → Z s = 0 → s.re = 1 / 2 := …

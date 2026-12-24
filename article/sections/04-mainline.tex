@@ -1,0 +1,434 @@
+\section{The readable edition's proof of the extended Riemann hypothesis: the main line, step by step}\label{sec:mainline}
+
+This section reads the proof of \texttt{ExtendedRiemannHypothesis} in project
+\texttt{14-l-function-zeros} of the readable edition. It follows the main line from the published
+statement down eight steps. For each step it gives the statement as the source has it, what the step
+says in conventional terms, and a label. \S\ref{sec:map} lists the Lean declarations of every step.
+\S\ref{sec:rewriting} then reads the corresponding chain (Table~\ref{tab:rewriting}) \sti{} in the
+shorter rewriting \texttt{abc-lean}, whose
+statements and comments carry the conventional account further, from the criterion of
+Step~\ref{step:criterion} into the core.
+
+\paragraph{What the account rests on.} We know of no description of this proof by its authors: the
+note \cite{remark} describes the November proof, and the note at \texttt{alpo.ge/remark.pdf} was
+unchanged on 24 December 2026 (same SHA-256 as in November). The comments of the rewriting
+\texttt{abc-lean} describe the rewriting's own proof (\S\ref{sec:rewriting}). So the account of
+Steps~\ref{step:statement}--\ref{step:suppliers} rests on the Lean statements, on the proof bodies of
+the top levels, and on the structure of the source. Where we explain a step
+conventionally, the explanation is ours and is labelled \sttag{interpretation} or, where it is a
+textbook argument, \sttag{classical}. We read the proofs of Steps~\ref{step:reduction}
+and~\ref{step:truncate} in full, and the conventional arguments we give for them follow the Lean proofs.
+For Steps~\ref{step:hecke}, \ref{step:galois} and~\ref{step:criterion} we read the top-level proof and the
+statements it uses, and say where we read no further. For Steps~\ref{step:core}--\ref{step:suppliers} we
+read the statements and the top level of the proofs only.
+
+\paragraph{Summary.} In one paragraph \sti: for a number field $K$, Hecke's functional equation
+reduces the extended Riemann hypothesis to the statement that $(s-1)\zeta_K(s)$ continues to a
+holomorphic function without zeros on $\operatorname{Re}s>\frac12$. Passing to a Galois closure $L$ of
+$K$, $\zeta_K$ is controlled by primes $p$ weighted by how often each element $c$ of
+$G=\mathrm{Gal}(L/\mathbb Q)$ is a Frobenius element above~$p$. A Landau-type criterion shows that it
+is enough to bound, for each $c$ and each $\delta<\frac12$, a smoothed sum of $\log p$ over primes with
+these weights \emph{from above} by its expected main term plus $O(x^{-\delta})$. The core of the proof
+gives that one-sided bound for every Galois number field, from a bundle of five inputs about an
+axiomatically defined ``arithmetic Gaussian geometry'' and its ``Arakelov degree''. All five are
+theorems of the source. Figure~\ref{fig:remain} shows the steps, and \S\ref{sec:map} their declarations.
+
+\begin{figure}[htbp]
+\centering
+\input{figures/re-mainline}
+\caption[The main line of the readable edition's proof of \texttt{ExtendedRiemannHypothesis}]{The main
+line of the readable edition's proof of \texttt{ExtendedRiemannHypothesis}. A solid arrow points from a
+step to a step whose theorem its proof applies. A dashed arrow points from a step to the step whose
+theorem proves its hypothesis; these pieces are combined at
+\rlocs{P/ArtinLFunctions/ArtinHolomorphy/ExtendedRiemannHypothesis.lean}{11} (Steps 2 and 4 into Step 3),
+\rlocs{P/GaloisPrimeEstimates/ArithmeticDegree/ArithDegree.lean}{34} (Steps 6--8 into Step 4, which
+passes the bounds to Step 5) and
+\rlocs{P/GaloisGaussianGeometry/BaseGeometryExistence/GaloisPrimeEstimateInputs.lean}{17} (Step 9 into
+Step 8). Paths are relative to \texttt{14-l-function-zeros/src/}. Declarations and locations are in
+Table~\ref{tab:map}.}
+\label{fig:remain}
+\end{figure}
+
+\subsection{The nine steps}\label{sec:ninesteps}
+
+\begin{step}[The statement]\label{step:statement}
+The published statement, as copied into the project:
+\rquote{ExtendedRiemannHypothesis.Statement}
+\noindent Mathlib's \mathlib{NumberField.dedekindZeta} $F$ is the $L$-series
+$\sum_{n\ge1}\#\{I\subseteq\mathcal O_F:\mathrm NI=n\}\,n^{-s}$ (\nolinkurl{Mathlib/NumberTheory/NumberField/DedekindZeta.lean}),
+which for $\operatorname{Re}s>1$ is $\zeta_F(s)$; the statement uses it only there. The function $Z$ is
+therefore the entire continuation of $(s-1)\zeta_F(s)$, and is unique by the identity theorem. Since
+$\zeta_F$ has no zeros on $\operatorname{Re}s\ge1$ \stc{landau1903} and, by the functional equation, its
+zeros with $\operatorname{Re}s\le0$ are the trivial zeros at $0,-1,-2,\dots$ \stc{neukirch}, the statement says: every non-trivial zero of every
+Dedekind zeta function lies on $\operatorname{Re}s=\frac12$ \sti. This is the extended Riemann
+hypothesis. For $F=\mathbb Q$ it is the Riemann hypothesis, and for cyclotomic $F$ it gives the
+generalized Riemann hypothesis for Dirichlet $L$-functions (\S\ref{sec:three}) \stcs.
+\end{step}
+
+\noindent The proof file proves it in one line. It first records that the published proposition and a
+proposition of the source are the same by definition
+(\rloc{14-l-function-zeros/src/Statements/ExtendedRiemannHypothesisProvedB.lean}{8}):
+\rquote{ExtendedRiemannHypothesisProofB.theoremProved}
+\rquote{ArtinLSeries.RepresentationGalTheory.extendedRiemannHypothesis}
+\noindent The two arguments are the inputs of Steps~\ref{step:hecke} and~\ref{step:galois}.
+
+\begin{step}[Hecke's functional equation]\label{step:hecke}
+For every number field $K$ the completed zeta function
+\[
+\xi_K(s)=s(s-1)\,|d_K|^{s/2}\,\Gamma_{\mathbb R}(s)^{r_1}\,\Gamma_{\mathbb C}(s)^{r_2}\,\zeta_K(s)
+\qquad(\operatorname{Re}s>1)
+\]
+continues to an entire function with $\xi_K(1-s)=\xi_K(s)$:
+\rquote{ArtinLSeries.NumberFieldDifferentiableCondition_2}
+\noindent It is proved as \rlean{DeductionImpl.LSeriesContinuation.discrIdentity_5}
+\strl{14-l-function-zeros/src/P/ClassFieldTheory/LSeriesContinuation/DiscrIdentity2.lean}{54}.
+\end{step}
+
+\noindent This is Hecke's theorem \stc{hecke1917}, in the normalization of \cite[Ch.~VII, §5]{neukirch}
+\stcs. Its proof in the source proceeds as Hecke's: it chooses fractional ideals $J_i$ representing the
+ideal classes, writes the partial zeta functions as Mellin transforms of theta-type sums over a
+fundamental cone of the mixed embedding of $K$, and obtains the functional equation from a Mellin
+functional-equation pair (the shapes of the hypotheses and intermediate statements in
+\texttt{DiscrIdentity2.lean}) \sti. Mathlib at the edition's pin has the definition of $\zeta_K$ and its
+residue at $s=1$, but not this functional equation, so the source proves it.
+
+\begin{step}[A zero-free half-plane is enough]\label{step:reduction}
+Given Step~\ref{step:hecke}, the extended Riemann hypothesis for $K$ follows if $(s-1)\zeta_K(s)$ agrees on
+$\operatorname{Re}s>1$ with a function that is holomorphic and nowhere zero on $\operatorname{Re}s>\frac12$:
+\rquote{ZeroFreeHalfPlane.HasZeroFreeRegularizedZetaContinuation}
+\rquote{ArtinLSeries.extendedRiemannHypothesis_2}
+\noindent The argument is the proof body of
+\rlean{ArtinLSeries.FiniteDimensionalSubalgebraCondition.extendedRiemannHypothesis}
+\strl{14-l-function-zeros/src/P/ArtinLFunctions/GaloisRepresentations/ExtendedRiemannHypothesis2.lean}{66}.
+\end{step}
+
+\noindent The argument is the textbook one \stcs. Put $g(s)=|d_K|^{-s/2}\Gamma_{\mathbb R}(s)^{-r_1}
+\Gamma_{\mathbb C}(s)^{-r_2}$, an entire function with $g(0)=0$, and $Z(s)=\xi_K(s)g(s)/s$. Then $Z$ is
+entire and equals $(s-1)\zeta_K(s)$ on $\operatorname{Re}s>1$. It agrees with the zero-free function $W$
+near $s=2$, hence on all of $\operatorname{Re}s>\frac12$ by the identity theorem, so it has no zeros
+there. A zero $s$ of $Z$ with $0<\operatorname{Re}s<\frac12$ is a zero of $\xi_K$, so $1-s$ is a zero of
+$\xi_K$ and of $Z$ with $\operatorname{Re}(1-s)>\frac12$, which is impossible. In Lean, $Z$ is the slope
+function \mathlib{dslope} of $\xi_K\cdot g$ at~$0$.
+
+\begin{step}[Galois closure]\label{step:galois}
+The zero-free continuation of Step~\ref{step:reduction} holds for every number field once it holds for
+every intermediate field of every Galois extension $L/\mathbb Q$, and for those it follows from a
+one-sided bound on Frobenius-weighted prime sums of $L$ (Step~\ref{step:criterion}):
+\rquote{ZeroFreeHalfPlane.all_regularizedZeta_zeroFree_of_galois_bounds}
+\end{step}
+
+\noindent Every number field is isomorphic to a subfield of its normal closure, a Galois extension of
+$\mathbb Q$ (\rloc{14-l-function-zeros/src/P/GaloisPrimeEstimates/ArithmeticDegree/Ideal.lean}{39}), and
+$\zeta_K$ depends only on the isomorphism class of $K$
+(\rloc{14-l-function-zeros/src/P/GaloisPrimeEstimates/ArithmeticDegree/Ideal.lean}{28}) \stcs. The weights
+are the following:
+\rquote{ZeroFreeHalfPlane.frobeniusWeight}
+\rquote{ZeroFreeHalfPlane.identityFrobeniusPrimes}
+\noindent Here \mathlib{IsArithFrobAt} $\mathbb Z$ $c$ $P$ says that $c(x)\equiv x^p\pmod P$ on
+$\mathcal O_L$: $c$ is the Frobenius element at $P$. So for $p$ unramified, $\mathrm{sh}_c(p)$ (the
+source's \texttt{frobeniusWeight L c p}) is the proportion of primes $P\mid p$ of $L$ at which $c$ is the
+Frobenius, which equals $1/|C_p|$ if $c\in C_p$ and $0$ otherwise \stc{neukirch}; and
+\texttt{identityFrobeniusPrimes L} is the set of primes that split completely in $L$. The weights
+determine the primes of degree one of every intermediate field:
+\rquote{ZeroFreeHalfPlane.cardIdealEqFinrank_2}
+\noindent That is, for $K=L^H$ and $p$ unramified, the number of primes of $K$ of norm $p$ is
+$\frac{|G|}{|H|}\sum_{c\in H}\mathrm{sh}_c(p)$. Conventionally: these primes correspond to the double
+cosets $HgD$ ($D$ the decomposition group) with $g\,\mathrm{Frob}\,g^{-1}\in H$, each of $|H|$ elements, so
+their number is $|\{g: g\,\mathrm{Frob}\,g^{-1}\in H\}|/|H|=|G|\,|C_p\cap H|/(|H|\,|C_p|)$
+\stcs~\cite[Ch.~I, §9]{neukirch}.
+
+\begin{step}[The criterion: one-sided bounds on weighted prime sums give zero-freeness]\label{step:criterion}
+Let $L/\mathbb Q$ be Galois with group $G$ and $K$ an intermediate field. Suppose that for every
+$\delta\in(0,\frac12)$ the following bound holds:
+\rquote{ZeroFreeHalfPlane.WeightedPrimeSumBound}
+\noindent with \texttt{sh} $=\mathrm{sh}$, \texttt{𝒬} the primes that split completely in $L$, and
+\rquote{ZeroFreeHalfPlane.regularizedInv}
+\rquote{ZeroFreeHalfPlane.regularizedLog}
+\noindent Then $(s-1)\zeta_K(s)$ has a zero-free holomorphic continuation to $\operatorname{Re}s>\frac12$:
+\rquote{ZeroFreeHalfPlane.zeroFree_regularizedZeta_of_frobeniusWeightBounds}
+\end{step}
+
+\paragraph{What the bound says.} Write $f$ for \texttt{regularizedLog} and $F(y)=f(y)/y$. From the
+definitions, $f(y)=4y-3y^2+\frac43y^3-\frac14y^4$ on $[0,1]$ and $f(y)=\frac{25}{12}+\log y$ for $y\ge1$;
+$F$ is positive and strictly decreasing on $(0,\infty)$, with $F(0^+)=4$ (our computation) \sti. The
+summand for $p$ is $\mathrm{sh}_c(p)\log p\cdot\bigl(F(x/p)-F(qx/p)\bigr)/p$, which is $\ge0$; so the bound
+over every finite set $S$ is the bound for the sum over all primes. The weight $t\mapsto(F(x/t)-F(qx/t))/t$
+is the difference of a smoothing at scale $x$ and one at scale $qx$. Its Mellin transform is
+$(x^{s-1}-(qx)^{s-1})M(1-s)$, where $M(z)=\int_0^\infty F(u)u^{z-1}\,du$ has $M(z)=4/z+O(1)$ near $z=0$.
+With $\mathrm{sh}_c(p)=\frac1{|G|}\sum_{\chi}\overline{\chi(c)}\chi(\mathrm{Frob}_p)$ (orthogonality of the
+irreducible characters $\chi$ of $G$) and Perron's formula, the pole of the Dedekind zeta function of
+$L$ at $s=1$ contributes $\frac4{|G|}\log q$, exactly the main term on the right, and a zero $\rho$ of the
+Artin $L$-function $L(s,\chi,L/\mathbb Q)$ contributes about
+$-\frac1{|G|}\overline{\chi(c)}\,M(1-\rho)\,\bigl(x^{\rho-1}-(qx)^{\rho-1}\bigr)$, up to prime powers and
+ramified primes (our computation; a heuristic, not checked against the source) \sti. Since
+$q\ge x^A\ge x$, the second power is the smaller. So the hypothesis says: for every class $c$, the
+$c$-weighted sum never exceeds its Chebotarev main term \stc{chebotarev} by more than $Cx^{-\delta}$. A
+zero with real part above $1-\delta$ would make some such sum oscillate above its main term by more than
+that, and the theorem turns this into zero-freeness for $\operatorname{Re}s>1-\delta$, for every
+$\delta<\frac12$. The one-sided form is the content: a two-sided bound of this strength is the
+Riemann-hypothesis-type error term of the Chebotarev density theorem \stcs~\cite{lagarias-odlyzko}.
+The device of comparing scale $x$ with scale $qx$ for a large prime $q$ resembles the two-scale
+positivity statement of remark item 6, ``$W(1_{(0,1]}+(\sim X^{\eta})\cdot 1_{(0,1/X]})\ge0$ gives
+$>1-\eta$'' \sta{6}, but the note describes the November proof \sti.
+
+\paragraph{How the Lean proof argues.} The proof of
+\rlean{ZeroFreeHalfPlane.zeroFree_regularizedZeta_of_frobeniusWeightBounds} goes through the following
+statements \sti.
+\begin{enumerate}[label=(\alph*)]
+\item Summing the bounds over $c$ (for unramified $p$, $\sum_c\mathrm{sh}_c(p)=1$) gives the corresponding
+  one-sided bound for the unweighted prime sum, a condition on $\zeta$ alone,
+  \rlean{ZeroFreeHalfPlane.DepBoxCondition}
+  \strl{14-l-function-zeros/src/P/GaloisPrimeEstimates/ChebyshevIntegrals/RegularizedInv.lean}{18}, proved
+  as \rlean{ZeroFreeHalfPlane.toFinsetLog}
+  (\rloc{14-l-function-zeros/src/P/GaloisPrimeEstimates/ChebyshevIntegrals/ToFinsetLog.lean}{64}). The
+  split primes enter only through a lower bound $\sum 1/q\ge c>0$ over $q\in[x^A,x^B]$
+  (\rloc{14-l-function-zeros/src/P/GaloisPrimeEstimates/FrobeniusPrimeSums/AtTopPos.lean}{23}), a
+  Mertens-type estimate \stcs.
+\item From that bound, a positively smoothed Chebyshev-type integral converges to a constant at an
+  exponential rate in $L^1$:
+  \rlean{ZeroFreeHalfPlane.integrableOnStrictBound_3}
+  \strl{14-l-function-zeros/src/P/GaloisPrimeEstimates/ChebyshevLaplaceTransforms/IntegrableOnStrictBound.lean}{127}
+  gives $\ell$ with $\int_0^\infty|S(t)-\ell|\,e^{\sigma t}\,dt<\infty$ for every $\sigma<\delta$. Here
+  $t=\log x$, $S(t)=\int_0^\infty k(u)\,D(t+u)\,du$ with the kernel $k(u)=12e^{-u}(1-e^{-u})^2\ge0$, and
+  $D(t)=\int_0^t\bigl(\psi_1(e^u)e^{-u}-1\bigr)du$, $\psi_1(X)=\sum_{p\le X}\log p\log(X/p)$
+  (the definitions at
+  \rlocx{14-l-function-zeros/src/P/GaloisPrimeEstimates/ChebyshevIntegrals/RegularizedInv.lean}{30} and
+  \rlocx{14-l-function-zeros/src/P/GaloisPrimeEstimates/ChebyshevIntegrals/IoiRexp.lean}{11}).
+  We have not read this proof.
+\item The same holds for each class $c$, with $\mathrm{sh}_c$ in place of $1$ and $1/|G|$ in place of
+  the main-term constant: \rlean{ZeroFreeHalfPlane.integrableOnStrictBound_2}
+  \strl{14-l-function-zeros/src/P/GaloisPrimeEstimates/ChebyshevIntegrals/IntegrableOnStrictBound.lean}{39}.
+  Its hypothesis is the upper bound for all classes, with conditions on the weights (nonnegative, with
+  sum at most $1$, and equal to $1$ for all but finitely many primes) and on the split primes (the lower
+  bound of (a)); its proof applies (a) and (b) to their sum
+  (\rlocx{14-l-function-zeros/src/P/GaloisPrimeEstimates/ChebyshevIntegrals/IntegrableOnStrictBound.lean}{56}).
+  We read this as the step where one-sided bounds become two-sided: each class is bounded above, and the
+  sum over classes is controlled from both sides, so each class is controlled from below as well. We have
+  not read the rest of the proof.
+\item A Laplace transform turns (c) into a continuation of the prime Dirichlet series:
+\rquote{ZeroFreeHalfPlane.differentiableOnEqPrimes}
+\item With the weights of Step~\ref{step:galois}, and with the ramified primes and the prime powers, which
+  contribute a function holomorphic on $\operatorname{Re}s>\frac12$
+  (\rloc{14-l-function-zeros/src/P/GaloisPrimeEstimates/FrobeniusPrimeSums/DifferentiableOnEqExp.lean}{15}),
+  $-\zeta_K'/\zeta_K(w)-1/(w-1)$ continues holomorphically to $\operatorname{Re}w>\frac12$. Then
+  $(w-1)\zeta_K(w)$ is the exponential of a holomorphic function there, hence has no zeros
+  (\rloc{14-l-function-zeros/src/P/GaloisPrimeEstimates/FrobeniusPrimeSums/DifferentiableOnDeriv.lean}{14}).
+\end{enumerate}
+The conventional counterpart is the classical principle that a one-sided bound on a prime sum with
+nonnegative weights excludes zeros, by positivity, together with the equivalence between zero-freeness
+and holomorphy of the logarithmic derivative \stc{ingham,montgomery-vaughan}. Classically one applies
+Landau's theorem on Dirichlet integrals of functions of one sign, and real zeros need a separate
+argument. The Lean route replaces Landau's theorem by the $L^1$ statements (b) and (c), and the
+class-by-class bounds cover zeros of every Artin $L$-function of $L$, real ones included \sti.
+
+\begin{step}[Truncation]\label{step:truncate}
+The bound of Step~\ref{step:criterion} follows from a truncated form, in which the sum runs over primes
+$p\le Z$ for some $Z\ge(qx)^2$ and the outer scale $qx$ may be moved to some
+$x'\in[qx(1-x^{-\delta}),qx]$:
+\rquote{ZeroFreeHalfPlane.TruncatedWeightedPrimeSumBound}
+\noindent The passage is \rlean{ZeroFreeHalfPlane.weightedPrimeSumBound_of_truncated}
+\strl{14-l-function-zeros/src/P/GaloisPrimeEstimates/ArithmeticDegree/WeightedPrimeSumBoundOfTruncated.lean}{12}.
+\end{step}
+
+\noindent The proof body is elementary \stcs: primes $p>Z$ contribute at most $12\log4\cdot qx/Z$, and moving
+the endpoint costs $O(x^{-\delta})$; the constant becomes $C+36\log4$.
+
+\begin{step}[The quantitative core]\label{step:core}
+For every Galois $L/\mathbb Q$ the truncated bound holds for every $\delta\in(0,\frac12)$, provided a
+family of auxiliary data exists for $L$:
+\rquote{ZeroFreeHalfPlane.Field.QuantitativeImpl.lamQuantitativeMaxLt}
+\noindent where the hypothesis \texttt{AlgebraMapCondition\_11 L} asks, for every real $c_0$, for a
+datum \texttt{w} of type \rlean{ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData} $L$ whose
+real parameter is at least $c_0$
+\strl{14-l-function-zeros/src/P/GaloisPrimeEstimates/ArithmeticDegree/GaloisPrimeEstimateInputs.lean}{21}.
+\end{step}
+
+\noindent This is where the bound that carries the whole proof is obtained, and here our conventional
+account of project~14 stops; \S\ref{sec:rewriting} gives the rewriting's account of the step we take to correspond to this one (Table~\ref{tab:rewriting})
+\sti, an inequality of Castelnuovo--Severi type proved with heights. By type \sti: a datum of type \texttt{PairMemDomUpperData} $L$
+\strl{14-l-function-zeros/src/P/RationalPointApproximation/RationalPointSteps/NeZeroSubmoduleZModDigitsData.lean}{14}
+bundles an arithmetic Gaussian geometry with its base change to $L$ (Step~\ref{step:bundle}); for every
+rational prime $P$, data attached to the reduction of the geometry modulo $P$ (of types \texttt{Core}
+and \texttt{PrimeDigitModel}, and for $P\ge7$ a filtration system); and ring maps from $\mathcal O_L$ to
+$\overline{\mathbb F}_P$ and to $\mathbb Z/P^n$ on a set of distinguished primes, which the instance
+built by the proof leaves empty. The proof of
+\rlean{ZeroFreeHalfPlane.Field.QuantitativeImpl.lamQuantitativeMaxLt} first proves four conditions on
+such data and then combines them. Each condition quantifies over all data \texttt{w} for $L$, an
+element $\beta$ of $\mathrm{Gal}(L/\mathbb Q)$, an integer modulus $q$ and about a dozen real and
+natural parameters, and asserts, under inequalities between the parameters, the existence of further
+data. The four conditions hold for every Galois $L$ unconditionally: they are proved without the
+hypothesis \texttt{hw}, by theorems of the source, starting from
+\rlean{ZeroFreeHalfPlane.Field.QuantitativeImpl.notNonemptyIffEqEmptySumEmpty}
+\strlx{14-l-function-zeros/src/P/GaloisPrimeEstimates/ArithmeticDegree/ArithDegree.lean}{26}. The
+hypothesis \texttt{hw} enters only in the final combination,
+\rlean{ZeroFreeHalfPlane.Field.QuantitativeImpl.unfoldIsLittleOLogRpowRpowAtTop}
+(\rlocx{14-l-function-zeros/src/P/GaloisPrimeEstimates/ArithmeticDegree/ArithDegree.lean}{31}). So the
+input bundle of Step~\ref{step:bundle} enters this step only through the existence of data with
+arbitrarily large parameter. One of the four conditions,
+\rlean{ZeroFreeHalfPlane.Field.QuantitativeImpl.AlgebraMapLogCondition}
+\strl{14-l-function-zeros/src/P/GaloisPrimeEstimates/ResidueMeasureConditions/AlgebraMapLogCondition.lean}{29},
+produces finitely many measurable functions $F_\alpha$ and indicator-type functions whose weighted sums
+bound a multiple of $\texttt{regularizedInv}(\mu/w_d)$ from below and from above, up to an additive error.
+So the weight of Step~\ref{step:criterion} is approximated by such pieces. We cannot give a conventional
+counterpart for the four conditions or for their proofs.
+
+\begin{step}[The input bundle]\label{step:bundle}
+The data of Step~\ref{step:core} exist for every Galois $L$ as soon as the following five statements
+hold:
+\rquote{ZeroFreeHalfPlane.Field.QuantitativeImpl.GaloisPrimeEstimateInputs}
+\noindent The passage is \rlean{ZeroFreeHalfPlane.Field.QuantitativeImpl.arithDegree}
+\strl{14-l-function-zeros/src/P/GaloisPrimeEstimates/ArithmeticDegree/GaloisPrimeEstimateInputs.lean}{24}.
+\end{step}
+
+\noindent The objects in the bundle are defined in the source's common framework. By their types
+\sti:
+\begin{itemize}
+\item A \emph{Gaussian geometry} over a field $k$
+  \strl{14-l-function-zeros/src/P/Framework/GaussianModelRealization/GaussianModels/GaussianGeometry.lean}{22}
+  is a $k$-module $W$ with, for every finite index set $\iota$, a lattice of distinguished submodules of
+  $W^\iota$, closed under sums, intersections, and images and preimages under matrices over $k$
+  \strlx{14-l-function-zeros/src/P/Framework/SubmoduleSystems/MeasuredSystems/SystemsOfSubmodules.lean}{13},
+  with a real-valued rank normalized to total mass~$1$, and with filtrations indexed by ``partition
+  paths''. The ranks of the intersections of
+  two filtration steps are bivariate Gaussian tail probabilities (field \texttt{normal}); the filtrations
+  scale, add over disjoint supports and are permuted by a group of renamings. A rank function with
+  values in $[0,1]$ on a lattice of subspaces recalls von Neumann's continuous geometries
+  \stc{vonneumann}; with Gaussian probabilities as ranks, the rank of an intersection behaves like the
+  probability of a joint event of a Gaussian vector.
+\item An \emph{arithmetic Gaussian geometry}
+  \strl{14-l-function-zeros/src/P/Framework/GaussianModels/StepRankIntegrals/ArithmeticGaussianGeometry.lean}{26}
+  is a Gaussian geometry over $\mathbb Q$ with: a local realization at every prime $\ell$ (fields
+  \texttt{pl}, \texttt{realize}) compatible with ranks, direct sums, intersections, images under integer
+  matrices and the renaming action, with integer scalars acting through their $\ell$-adic valuation; a
+  reduction modulo every prime $P$ to a Gaussian geometry over $\overline{\mathbb F}_P$ preserving ranks
+  (fields \texttt{res}, \texttt{red}); density of the subspaces generated by filtration steps; and a
+  \emph{prime defect bound} (field \texttt{primeDefectBound},
+  \rlocx{14-l-function-zeros/src/P/Framework/GaussianModels/StepRankIntegrals/ArithmeticGaussianGeometry.lean}{46}):
+  along a chain of subspaces built from step subspaces by adjoining columns of an integer matrix $v$,
+  the sum over all primes $\ell$ of $\log\ell$ times the local defects is at most a weight plus an
+  entropy of $v$. This has the shape of a product formula with an error term.
+\item An \emph{Arakelov degree} on such a geometry assigns a real number to every subspace, with these
+  properties:
+\rquote{ArithmeticProofFramework.ArakelovDegree}
+  \noindent The axioms have the shape of properties of the Arakelov degree of Hermitian lattices
+  \sti~\cite{bost,gaudron}: additivity on direct sums; invariance under reindexing and symmetries; a lower
+  bound for the degree of the image under an injective integer matrix in terms of the source's degree,
+  its rank, the size of the matrix entries and a ``global defect'' (field \texttt{rationalImage}, which
+  has the shape of Bost's slope inequality); and an inequality comparing the degree of a subspace of a
+  direct sum with the degrees of its intersection with the second summand and of its projection to the
+  first, an analogue of additivity in exact sequences (field \texttt{cut}). The degrees of step-generated
+  subspaces are at most $0$, and those of the generating step subspaces at least $-H(r)$, where $H$ is
+  the binary entropy and $r$ the rank (fields \texttt{nonpos}, \texttt{step}).
+\item Frobenius enters through the following condition: for every prime $P$, a matrix $t$ over
+  $\overline{\mathbb F}_P$ and its Frobenius twist $t^{(P)}$ (entries raised to the $P$-th power) give
+  images of the same rank on the reduction modulo $P$ of every rational subspace:
+\rquote{ZeroFreeHalfPlane.Field.IsFrobeniusRankInvariant}
+  \noindent For a subspace that is the reduction of a rational one, and so defined over $\mathbb F_P$,
+  this is what one expects, since Frobenius maps $t\cdot\bar S$ to $t^{(P)}\cdot\bar S$ and preserves rank
+  \sti. It is the point at which the map $x\mapsto x^p$, the defining property of the Frobenius elements
+  counted by $\mathrm{sh}_c(p)$, meets the geometry.
+\item \texttt{PreservesStepJoinsAtPrimes} asks that the local realizations preserve joins of two step
+  subspaces
+  \strl{14-l-function-zeros/src/P/GaloisReductionEstimates/PrimeDigitCones/DigitsCore.lean}{28}; the
+  field \texttt{estimates} asks that every Arakelov degree satisfy a bundle of ten conditions with
+  constant $2000$
+  \strl{14-l-function-zeros/src/P/Framework/ArakelovDegreeBounds/MapDegreeDefects/ScalarColumnImage.lean}{147};
+  \texttt{params} fixes two parameter conventions
+  \strl{14-l-function-zeros/src/P/GaloisReductionEstimates/PrimeDigitCones/DigitsCore.lean}{19}; and
+  \texttt{baseChange} transports a geometry to $L$ by an integral basis of $\mathcal O_L$, with the local
+  defect of multiplication by $a\in\mathcal O_L$ at $\ell$ equal to $v_\ell(\mathrm N_{L/\mathbb Q}a)$
+  times the rank
+  \strl{14-l-function-zeros/src/P/GaloisGeometryBaseChange/RestrictionOfScalars/NumberFieldIsGaloisCondition.lean}{34}.
+\end{itemize}
+\noindent The analogy we can offer is with the proofs of the Riemann hypothesis for curves over finite
+fields by Stepanov's method \stc{bombieri-stepanov}. There an upper bound for the number of points fixed by
+Frobenius comes from an auxiliary function whose degree is controlled by Riemann--Roch, and the one-sided
+bound suffices. Here, too, the proof needs only an upper bound for the primes in each Frobenius class
+(Step~\ref{step:criterion}), and the tools in the bundle are degree inequalities, a product-formula-type
+bound, and a Frobenius condition. The author's note describes the November proof as ``a descendant of
+Stepanov's'' and names the Bost slope inequality among its ingredients \sttag{author's claim, remark
+p.~1 and item 13}. For the December proof, the rewriting \texttt{abc-lean} describes its own core as an analogue of the
+Castelnuovo--Severi inequality in Weil's proof \staa{abc-lean/src/New/Zeta/CastelnuovoSeveri.lean}{19},
+proved by a height ``bounded in two ways'' \staa{abc-lean/src/New/Zeta/CastelnuovoSeveri.lean}{21}.
+We read the two bounds as size against divisibility, the shape of Stepanov's method
+(\S\ref{sec:rewriting}, Stage~E) \sti; whether project~14's core carries out the same argument, we
+have not checked \sti.
+
+\begin{step}[The suppliers]\label{step:suppliers}
+The five fields of the bundle are theorems of the source:
+\rquote{ZeroFreeHalfPlane.Field.QuantitativeImpl.galoisPrimeEstimateInputs}
+\end{step}
+
+\noindent By type, the five suppliers are the following \sti.
+\begin{itemize}
+\item \texttt{arith}: an arithmetic Gaussian geometry with both properties exists,
+  \rlean{ZeroFreeHalfPlane.exists_arithmeticGeometry_with_frobenius_and_stepJoins}
+  \strl{14-l-function-zeros/src/P/GaloisGaussianGeometry/BaseGeometryExistence/ExistsArithmeticGeometryWithFrobeniusAndStepJoins.lean}{13}.
+  It is built through four successive existence theorems for intermediate model structures, starting from
+  \rlean{ZeroFreeHalfPlane.nonempty_binaryGaussianModel}
+  (\rloc{14-l-function-zeros/src/P/GaussianGeometryExistence/Analytic/BinaryGaussianModel.lean}{17}).
+\item \texttt{degree}: every arithmetic Gaussian geometry has an Arakelov degree,
+  \rlean{ArithmeticProofFramework.nonempty_arakelovDegree}
+  \strl{14-l-function-zeros/src/P/Framework/SubmoduleSystems/LatticeSystemsAndDegrees/NonemptyArakelovDegree.lean}{14}.
+\item \texttt{estimates}: every Arakelov degree satisfies the ten conditions with constant 2000,
+  \rlean{ZeroFreeHalfPlane.ModelCondition.filterLocalBox}
+  \strl{14-l-function-zeros/src/P/LocalDegreesAtPrimes/PadicLogBounds/FilterLocalBox.lean}{17}.
+\item \texttt{params} and \texttt{baseChange}:
+  \rlean{ZeroFreeHalfPlane.iooCondition}
+  (\rloc{14-l-function-zeros/src/P/GaussianGeometryExistence/Analytic/BinaryGaussianModel.lean}{28}) and
+  \rlean{ZeroFreeHalfPlane.Field.basisFinrank_5}
+  \strl{14-l-function-zeros/src/P/GaloisGeometryBaseChange/RestrictionOfScalars/BasisFinrank.lean}{14}.
+\end{itemize}
+In the supplied form, the fields \texttt{degree}, \texttt{estimates} and \texttt{params}, and the argument
+of \texttt{baseChange}, are projections of one theorem, \rlean{ZeroFreeHalfPlane.existsLift}
+(\rloc{14-l-function-zeros/src/P/GaussianGeometryExistence/Analytic/BinaryGaussianModel.lean}{34}), the one
+that also gives the direct route to Mathlib's Riemann hypothesis noted in \S\ref{sec:editioncheck};
+\texttt{arith} comes from the separate existence theorem above
+\strlx{14-l-function-zeros/src/P/GaloisGaussianGeometry/BaseGeometryExistence/GaloisPrimeEstimateInputs.lean}{14}.
+
+\paragraph{The common framework.} Most of what the main line uses lies in the project's
+\texttt{P/Framework} directory: in our cone estimate (Appendix~\ref{app:method}), 7{,}027 of the 11{,}915
+declarations reached from the theorem of Step~\ref{step:statement}. The edition places under
+\texttt{P/Framework} the 1{,}581 modules that all 56 proof files of the release use \str{edition}. So
+the core of the proof of the extended Riemann hypothesis is one application of a framework that the
+release also uses for its other forty statements (on Mordell's conjecture, the $abc$ conjecture and
+others) \sti. One caution from the edition applies: the framework exists in two versions, one in projects
+01--13 and one in project~14, so a name in one need not denote the same declaration in the other
+\str{edition}.
+
+\input{sections/04b-rewriting}
+
+\subsection{What has no conventional counterpart we can give}\label{sec:nocounterpart}
+
+Steps~\ref{step:statement}--\ref{step:truncate} are classical in substance, and we have given their
+conventional arguments; sub-step (b) of Step~\ref{step:criterion} we have read only by statement, and of
+the proof of (c) only its first lines. The rewriting's criterion (Stage~B) is classical throughout. It does by Landau's theorem what we take
+sub-step~(c) to do; this is consistent with our reading, but it does not show how project~14 proves~(c)
+\sti.
+
+For the core, the rewriting takes the account a level further. In conventional terms its core is an
+inequality of the type of Weil's positivity criterion for the explicit formula, one-sided and with an
+error of the size of the diagonal, for test functions made of trapezoids placed on the elements of the
+Galois group (Stage~D); its case of two scales gives an upper bound with square-root error for the
+primes in every Frobenius class, which by Bombieri's averaging and Landau's theorem is enough
+(Stages~B--C). The inequality is proved by bounding one sum of heights
+is bounded above by the size of a random vector of algebraic integers and below by local gains at the
+primes, where Frobenius makes digits coincide (Stage~E). We read this as size against divisibility,
+the shape of Liouville's inequality and of Stepanov's method \sti; the rewriting presents the whole as
+an analogue of Weil's proof for curves through the Castelnuovo--Severi inequality
+\staa{abc-lean/src/New/Zeta/CastelnuovoSeveri.lean}{19}.
+
+What we still cannot give is the following.
+\begin{itemize}
+\item A conventional counterpart of the object on which the core works: the filtration cone with its
+  height and its digit points, and the adelic and Gaussian models from which it is made (Stage~F).
+  The rewriting's own summary is that this space ``is not constructed explicitly'' \staa{abc-lean/README.md}{98}.
+\item The proofs of the two height bounds of Stage~E, which we have read only by statement and plan, and
+  of steps~1--5 and~6(a) of the rewriting (Stage~F).
+\item For project~14 itself: why an arithmetic Gaussian geometry with an Arakelov degree satisfying its
+  axioms exists, why its degrees satisfy the conditions with constant 2000, why the four conditions of
+  Step~\ref{step:core} hold, and how they produce the one-sided bound; and whether its core is the
+  rewriting's Castelnuovo--Severi argument in another form. Table~\ref{tab:rewriting} gives the
+  correspondences we could see, which are of role and shape, not of declarations.
+\end{itemize}
+These are the parts that a conventional account of the proof still has to supply.

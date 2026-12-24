@@ -1,42 +1,85 @@
 \section{What this article is, and how to read it}\label{sec:reading}
 
-\paragraph{Object.} The object is the Lean~4 source tree \cite{alpotree} (Lean v4.33.1, Mathlib at
-commit \texttt{0df444a3}), identified by the SHA-256 hash of its archive. It has 175{,}187
-\texttt{.lean} files in ten libraries (Appendix~\ref{app:libraries}); the root file
-\leanlocx{src/Main.lean}{1} exports five theorems. The accompanying note \cite{remark} gives a
-timeline of twenty ideas (``items 1--20''), which \S\ref{sec:remark} maps to the source.
+\paragraph{Objects.} Four Lean sources are read: two proofs, and a shorter rewriting of each.
+\begin{description}[font=\normalfont\itshape]
+\item[The November tree] \cite{alpotree} (Lean v4.33.1, Mathlib at commit \texttt{0df444a3}),
+  identified by the SHA-256 hash of its archive. It has 175{,}187 \texttt{.lean} files in ten
+  libraries (Appendix~\ref{app:libraries}); the root file \leanlocx{src/Main.lean}{1} exports five
+  theorems. The accompanying note \cite{remark} gives a timeline of twenty ideas (``items 1--20''),
+  which \S\ref{sec:remark} maps to the source. Paths of this tree are written \texttt{src/\dots}.
+\item[The readable edition] \cite{edition}, at commit \texttt{d4095ece} of 19 December 2026 (Lean
+  v4.34.1, Mathlib at commit \texttt{d13f23b7}). It renames the coded identifiers of the proofs
+  released on 12 December 2026 and arranges their files in directories; its project
+  \texttt{14-l-function-zeros} (the release's \texttt{project-zeros}; git tree \texttt{4f24903f})
+  proves the published statement \texttt{ExtendedRiemannHypothesis} \cite{alpostatements}. We read
+  only this project, its 6{,}525 files. Paths in it are written \texttt{14-l-function-zeros/src/\dots}.
+\item[The shorter proof] of the November statements, \texttt{lsernau/grh-lean} \cite{grhlean} at
+  commit \texttt{72fead10} (25 November 2026; Lean v4.35.0, Mathlib \texttt{56a00585}). We read its
+  folder \texttt{grh/} (the readable edition of the rewriting) at the level of its reading guide and
+  its top files (\S\ref{sec:rewritings}). Paths in it are written \texttt{grh-lean/grh/\dots}.
+\item[The shorter rewriting] of the December proofs, \texttt{lsernau/abc-lean} \cite{abclean} at
+  commit \texttt{6b1a33c1} (18 December 2026; Lean v4.36.0, Mathlib \texttt{fc4f59e5}). We read its
+  proof of the Riemann hypothesis down to the core and the heads of the files below
+  (\S\ref{sec:rewriting}). Paths in it are written \texttt{abc-lean/\dots}, in
+  \S\ref{sec:rewriting} also relative to \texttt{abc-lean/src/}.
+\end{description}
+The readable edition is not the November tree under new names: its statement, toolchain and proof
+differ (\S\ref{sec:compare}). Each rewriting is a separate development: the rewriting of a proof is not
+the proof, and we do not carry a statement about one over to the other without saying so.
 
-\paragraph{Status labels.} Every mathematical claim carries one of four labels.
+\paragraph{Status labels.} Every mathematical claim carries one of six labels.
 \begin{description}[font=\normalfont]
 \item[\sttag{classical}] a published theorem or a standard fact, with a citation.
-\item[\sttag{Lean: file:line}] stated in the source at that location; the proof is certified as
-  reported in \S\ref{sec:verification}. Where we discuss a proof body, the label refers to the body
-  as written.
-\item[\sttag{remark, item $n$}] the author's own description in the note.
-\item[\sttag{interpretation}] our reading: what a Lean statement means, or which published theorem
-  it corresponds to. Lean declaration names are suggestive (the source has names such as
-  \texttt{caraianiLocalGlobalDual} and \texttt{Green}) but they are not evidence; our
-  interpretations rest on the quoted statements, and remain interpretations.
+\item[\sttag{author's claim}] an author's own description of a source, not checked by Lean: for
+  the November proof, Alpöge's note \cite{remark} (``remark, item $n$''); for the two rewritings, their
+  READMEs and the comments in their files (``author's claim: file:line''), which describe the
+  rewriting's own proof. We know of no description of the December proofs by their authors.
+\item[\sttag{proved in Lean, built and axiom-checked by us}] a Lean statement that we compiled
+  ourselves and whose axioms we listed. This label is used only in \S\ref{sec:ourcheck}; we built
+  neither of the two sources (\S\ref{sec:ourcheck}).
+\item[\sttag{stated in the Lean source: file:line}] stated at that location of one of the four
+  sources. Where we discuss a proof body, the label refers to the body as written. That the proof
+  is accepted by Lean's kernel and by independent checkers is reported in \S\ref{sec:status}, under
+  the next label.
+\item[\sttag{reported by the checker}] what a published verification record or statement says was
+  checked, by whom and how, with the record cited.
+\item[\sttag{interpretation}] our reading: what a Lean statement means, which published theorem it
+  corresponds to, or how a step would be argued conventionally. Lean declaration names are suggestive
+  but they are not evidence. In the readable edition most names are machine-made labels, which its
+  README says ``are labels and not descriptions'' \cite{edition}; we describe declarations of the
+  edition by their types and their use, and give names only to locate them.
 \end{description}
-File paths are relative to the tree's \texttt{src/} directory and line numbers refer to the archive
-with the hash above.
+Line numbers refer to the archive with the hash above, or to the edition or the rewriting at the
+commit above.
 
-\paragraph{Quotations.} Lean statements from the alpo.ge source tree are printed in framed boxes headed ``Source: file:line''.
-Their text is produced by a script from the source, not typed: a theorem is quoted up to its
-\texttt{:=} (the proof is elided as \texttt{:= …}), and a definition or structure is quoted with its
-body. A checking script (Appendix~\ref{app:method}) regenerates those quotations and fails if any
-box differs from the source, if a cited line does not start a declaration, or if a declaration name
-in the text does not exist in the tree.
+\paragraph{Quotations.} Lean statements are printed in framed boxes headed ``Source: file:line'',
+``Source (readable edition): file:line'', ``Source (abc-lean): file:line'' or ``Source (grh-lean):
+file:line''. Their text is produced by a script from the source, not
+typed: a theorem is quoted up to its \texttt{:=} (the proof is elided as \texttt{:= …}), and a
+definition or structure is quoted with its body. A checking script (Appendix~\ref{app:method})
+regenerates those quotations and fails if any box differs from the source, if a cited line does not
+start a declaration, if a declaration name in the text does not exist in the source it is
+attributed to, or if a rewriting's clone is not at the cited commit.
 
-\paragraph{What the article does not do.} It does not judge whether the proof is correct: the
-certification and the checks reported in \S\ref{sec:verification} bear on the formal proof, and the
-mathematical argument awaits the community's reading and explanation. It does not trace the source to the bottom: the map follows the proof
-from \texttt{Main.lean} downward for six to seven levels, until each branch reaches a named
-theorem whose statement can be read on its own. The article compares the input statements reached
-on those branches with results from the literature.
+\paragraph{What the article does not do.} It does not judge whether the proofs are correct: the
+checks reported in \S\ref{sec:status} bear on the formal proofs. It does not trace any source to
+the bottom. For the readable edition, the account of \S\ref{sec:mainline} follows the main line from
+the published statement down eight steps, to an input bundle whose five fields are supplied by
+theorems of the source; below that we only locate the suppliers. For \texttt{abc-lean}, it follows the
+main line to the Castelnuovo--Severi inequality and reads the two halves of its proof and the inputs
+by statement and plan (\S\ref{sec:rewriting}). For \texttt{grh-lean}, it reads the main line from its
+guide and its top statements only (\S\ref{sec:rewritings}). For the November tree, the map
+follows the proof from \texttt{Main.lean} downward for six to seven levels, until each branch reaches
+a named theorem whose statement can be read on its own. Where we compare a step with a published
+theorem, the comparison is an interpretation.
 
 \paragraph{Notation.} $\chi$ and $\psi$ are Dirichlet characters; $L(s,\chi)$ is Mathlib's
 \mathlib{DirichletCharacter.LFunction}, the meromorphic continuation of
 $\sum_{n\ge1}\chi(n)n^{-s}$; $\Lambda$ is the von Mangoldt function; $\gamma$ is Euler's constant.
-For a number field $E$, $\mathcal O_E$ is its ring of integers; for a CM field $E$, $E^+$ is its
-maximal totally real subfield.
+For a number field $K$, $\mathcal O_K$ is its ring of integers, $d_K$ its discriminant, $r_1,r_2$ the
+numbers of real and complex places, and $\zeta_K(s)=\sum_{\mathfrak a}\mathrm N\mathfrak a^{-s}$
+($\operatorname{Re}s>1$) its Dedekind zeta function. $\Gamma_{\mathbb R}(s)=\pi^{-s/2}\Gamma(s/2)$ and
+$\Gamma_{\mathbb C}(s)=2(2\pi)^{-s}\Gamma(s)$ (Mathlib's \mathlib{Gammaℝ} and \mathlib{Gammaℂ}). For a
+CM field $E$, $E^+$ is its maximal totally real subfield. For a Galois extension $L/\mathbb Q$ with
+group $G$ and a prime $p$ unramified in $L$, $C_p\subseteq G$ is the conjugacy class of Frobenius
+elements at the primes of $L$ above $p$.
