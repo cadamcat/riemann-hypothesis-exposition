@@ -10,6 +10,12 @@ says that all of its non-obvious zeros lie on one vertical line, $\operatorname{
 Its generalizations make the same claim for the $L$-functions that count primes in arithmetic
 progressions (Dirichlet $L$-functions) and for the zeta functions of number fields (Dedekind zeta
 functions), the systems of numbers obtained from the rationals by adjoining roots of polynomials.
+MathDB's record of the problem lists earlier partial results: no zeros on the line
+$\operatorname{Re}s=1$ (Hadamard and de la Vallée Poussin, 1896), infinitely many zeros on the critical
+line (Hardy, 1914) and more than $5/12$ of them (Pratt, Robles, Zaharescu and Zeindler, 2020), a
+rigorous check of all zeros up to height $3\cdot10^{12}$ (Platt and Trudgian, 2021), and zero-density
+bounds of Guth and Maynard (2026) that do not exclude zeros off the line at arbitrary height
+\cite{mathdb}.
 
 In November 2026 a short note \cite{remark} reported the author's claim to have proved the first two
 statements and linked to Lean~4 source for the argument \cite{alpotree,lean4}. Lean is a proof
@@ -44,6 +50,15 @@ Two questions follow, and this article keeps them apart.
   (\S\S\ref{sec:top}--\ref{sec:remark}), and \S\ref{sec:compare} compares the two.
 \end{enumerate}
 
+Who checked what, then, is this. The kernel checks, the comparisons of the proved statements with the
+published ones, and the independent rebuilds were all made by others, and \S\ref{sec:status} reports
+them from their records. We built none of the four developments. We read them as text, scanned them for
+constructs that could bypass the kernel, indexed and mapped them, and compiled one short Lean lemma of
+our own, a bridge from the December statement to Mathlib's Riemann hypothesis (\S\ref{sec:ourcheck}).
+What the authors say about their proofs, in the note and in the READMEs and file comments of the two
+rewritings, is their own description and is not checked by Lean; both rewritings say that no one has
+read them in full (\S\S\ref{sec:short} and~\ref{sec:abccheck}).
+
 In outline, the December argument runs as follows (\S\ref{sec:mainline}). The functional equation of
 a number field's zeta function, a classical theorem of Hecke, reduces the claim to showing that the
 function has no zeros to the right of the critical line. Every number field sits inside a Galois
@@ -51,22 +66,18 @@ extension of the rationals, where primes can be sorted by their ``Frobenius elem
 attached to each prime. A Landau-type positivity argument shows that it is enough to bound certain
 weighted counts of the primes in each Frobenius class from above, with an error that decays like a
 power of the length of the count. The core of the proof establishes that one-sided bound. It does so
-inside a new axiomatic framework, an ``arithmetic Gaussian geometry'' with an Arakelov-type degree,
-that the source shares with its proofs of the other forty statements. In the shorter rewriting the
+inside an axiomatic framework of its own, an ``arithmetic Gaussian geometry'' with an Arakelov-type
+degree, that the source shares with its proofs of the other forty statements. In the shorter rewriting the
 core is an inequality modelled on the one Weil used for curves over finite fields, the
 Castelnuovo--Severi inequality: it bounds the primes in each Frobenius class by a product of two
 ``degrees'' of a test function, and it is proved by bounding one quantity, a height, from above by a
-size and from below by divisibility at the primes. The outer steps are classical. For the rewriting's core we can now give the shape of the argument in conventional terms, but not
-the objects it works on, which are not constructed explicitly; for project~14's core we can still give
-only its statements, and we have not checked whether it is the rewriting's argument.
+size and from below by divisibility at the primes. The outer steps are classical. For the rewriting's
+core we can give the shape of the argument in conventional terms, but not the objects it works on,
+which are not constructed explicitly; for project~14's core we can give only its statements, and we
+have not checked whether it is the rewriting's argument.
 
-For the November argument, the author's note suggests a chain of about $\sqrt{X}$ theta lifts for a
-von Mangoldt sum of length $X$, each mimicking the ``multiplicity'' in Stepanov's elementary proof
-of the Riemann hypothesis for curves over finite fields \sttag{author's claim, remark p.~1 and item 8}
-\stc{bombieri-stepanov}; \S\S\ref{sec:top}--\ref{sec:connection} map that source, and its shorter
-rewriting takes between $\sqrt x$ and $2\sqrt x$ lifts at scale $x$ (\S\ref{sec:rewritings}).
-
-Each statement in this article carries a label saying where it comes from (\S\ref{sec:reading}): a
-published theorem (\sttag{classical}); the author's own description (\sttag{author's claim}); a
-location in one of the Lean sources (\sttag{stated in the Lean source}); a published verification
-record (\sttag{reported by the checker}); or our reading (\sttag{interpretation}).
+For the November argument, the author's note (p.~1 and item~8) suggests a chain of about $\sqrt{X}$
+theta lifts for a von Mangoldt sum of length $X$, each mimicking the ``multiplicity'' in Stepanov's
+elementary proof of the Riemann hypothesis for curves over finite fields \cite{bombieri-stepanov};
+\S\S\ref{sec:top}--\ref{sec:connection} map that source, and its shorter rewriting takes between
+$\sqrt x$ and $2\sqrt x$ lifts at scale $x$ (\S\ref{sec:rewritings}).

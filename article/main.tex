@@ -65,31 +65,6 @@
 \newcommand{\aquote}[1]{\rwquote{abc-}{abc-lean}{#1}}
 \newcommand{\gquote}[1]{\rwquote{grh-}{grh-lean}{#1}}
 
-% ---- status labels ----
-\definecolor{tagc}{RGB}{40,90,150}
-\newcommand{\sttag}[1]{{\color{tagc}\textsf{\small[#1]}}}
-\newcommand{\stc}[1]{\sttag{classical}~\cite{#1}}                       % classical, with citation
-\newcommand{\stcs}{\sttag{classical, standard}}
-\newcommand{\sta}[1]{\sttag{author's claim, remark item #1}}            % the author's note
-\newcommand{\stad}{\sttag{author's claim, remark}}
-\newcommand{\stl}[2]{\sttag{stated in the Lean source: \leanloc{#1}{#2}}}      % November tree
-\newcommand{\stlx}[2]{\sttag{stated in the Lean source: \leanlocx{#1}{#2}}}
-\newcommand{\strl}[2]{\sttag{stated in the Lean source: \rloc{#1}{#2}}}        % readable edition
-\newcommand{\strlx}[2]{\sttag{stated in the Lean source: \rlocx{#1}{#2}}}
-\newcommand{\stal}[2]{\sttag{stated in the Lean source: \aloc{#1}{#2}}}         % abc-lean
-\newcommand{\stalx}[2]{\sttag{stated in the Lean source: \alocx{#1}{#2}}}
-\newcommand{\stgl}[2]{\sttag{stated in the Lean source: \gloc{#1}{#2}}}         % grh-lean
-\newcommand{\stald}[2]{\sttag{stated in the Lean source: \alocd{#1}{#2}}}       % relative paths
-\newcommand{\stgld}[2]{\sttag{stated in the Lean source: \glocd{#1}{#2}}}
-\newcommand{\stglx}[2]{\sttag{stated in the Lean source: \glocx{#1}{#2}}}
-\newcommand{\staa}[2]{\sttag{author's claim: \alocx{#1}{#2}}}                  % a comment or README line of abc-lean
-\newcommand{\stga}[2]{\sttag{author's claim: \glocx{#1}{#2}}}                  % the same for grh-lean
-\newcommand{\staas}[2]{\sttag{author's claim: \alocs{#1}{#2}}}                 % path relative to abc-lean/src/
-\newcommand{\stgas}[2]{\sttag{author's claim: \glocs{#1}{#2}}}                 % path relative to grh-lean/grh/src/
-\newcommand{\str}[1]{\sttag{reported by the checker}~\cite{#1}}          % a verification record
-\newcommand{\stus}{\sttag{proved in Lean, built and axiom-checked by us}}
-\newcommand{\sti}{\sttag{interpretation}}
-
 \theoremstyle{definition}
 \newtheorem{statement}{Statement}[section]
 \newtheorem{step}{Step}
@@ -100,7 +75,7 @@
 \title{The Alpöge--Claude and Alpöge--Anonymous--Claude\\ Lean proofs of the Riemann hypothesis:
 an annotated map,\\ and the main line step by step}
 \author{Yao Xu}
-\date{Version 1.3, 24 December 2026}
+\date{Version 1.4, 25 December 2026}
 
 \begin{document}
 \maketitle
@@ -116,20 +91,22 @@ $F$, all non-trivial zeros of the Dedekind zeta function $\zeta_F$ lie on the cr
 reported check of the four developments that reached a verdict accepted; for the November tree, two
 checker builds bundled with a later Lean declined its export, which the record says is not a rejection.
 MathDB's evidence review records the Riemann hypothesis as solved on the strength of the November proof,
-and notes that no settled conventional account of why the claimed proof works exists yet. This version
-gives, as far as the sources allow, such an account for the December proof, which also implies the
-Riemann hypothesis: its main line step by step, with a status label on every step and a map to the Lean
-declarations, and its core as the shorter rewriting \texttt{abc-lean} states it. The outer steps are
-classical: Hecke's functional equation, passage to a Galois closure, Frobenius-weighted prime sums, and a
-criterion by which one-sided bounds with a power saving on those sums (a saving $x^{-\delta}$ for every
-$\delta<\frac12$ in project~14, an error $\sqrt X\log X$ in the rewriting) give the zero-free half-plane, which in
-the rewriting is Bombieri's averaging with Landau's theorem. In the rewriting the core is an inequality
-of Castelnuovo--Severi type for primes, which we read as a one-sided form of Weil's positivity criterion,
-proved by bounding one sum of heights above by size and below by divisibility at the primes. The space on
-which these heights live is not constructed explicitly, and for it, and for the core of project~14, we
-can give statements but no conventional counterpart. For the core of the November proof there is still
-no such account; its rewriting is compared with it. The map of the November tree from earlier versions is
-kept, and the status section is brought up to date.
+and its summary of 24 December 2026 notes that the public accounts do not give a settled conventional
+explanation of why the claimed proof works. This article gives, as far as the sources allow, such an
+account for the December proof, which also implies the Riemann hypothesis: its main line step by step,
+saying for each step whether it is classical, stated in the Lean source, or our reading, with a map to
+the Lean declarations; and its core as the shorter rewriting \texttt{abc-lean} states it. The outer steps
+are classical: Hecke's functional equation, passage to a Galois closure, Frobenius-weighted prime sums,
+and a criterion by which one-sided bounds with a power saving on those sums (a saving $x^{-\delta}$ for
+every $\delta<\frac12$ in project~14, an error $\sqrt X\log X$ in the rewriting) give the zero-free
+half-plane, which in the rewriting is Bombieri's averaging with Landau's theorem. In the rewriting the
+core is an inequality of Castelnuovo--Severi type for primes, which we read as a one-sided form of
+Weil's positivity criterion, proved by bounding one sum of heights above by size and below by
+divisibility at the primes. The space on which these heights live is not constructed explicitly, and for
+it, and for the core of project~14, we can give statements but no conventional counterpart. For the core
+of the November proof we know of no such account; its rewriting is compared with it. The map of the
+November tree from earlier versions is kept, and the status section reports the records as read on
+24 December 2026.
 \end{abstract}
 
 \tableofcontents

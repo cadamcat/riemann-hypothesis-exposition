@@ -7,10 +7,10 @@ them, and so is the bridge lemma of \S\ref{sec:ourcheck}, which we compiled.
 \paragraph{Index.} A script records, for every \texttt{.lean} file, its imports and the declarations
 beginning at the start of a line (\texttt{theorem}, \texttt{lemma}, \texttt{def}, \texttt{abbrev},
 \texttt{structure}, \texttt{class}, \texttt{inductive}, \texttt{instance}), with full names resolved
-through \texttt{namespace}/\texttt{section}/\texttt{end} blocks and \texttt{\_root\_}. Since version 1.3
-it also reads the module syntax of newer Lean (\texttt{public import}, \texttt{@[expose] public
-section}), which the readable edition uses; on the November tree, which has none, its output is
-unchanged. For the November tree it finds 1{,}057{,}993 declarations and 909{,}822 import lines; for
+through \texttt{namespace}/\texttt{section}/\texttt{end} blocks and \texttt{\_root\_}. From version 1.3
+of this article on, it also reads the module syntax that the readable edition uses (\texttt{public
+import}, \texttt{@[expose] public section}); the November tree, on Lean v4.33.1, has none, and on it the
+output is unchanged. For the November tree it finds 1{,}057{,}993 declarations and 909{,}822 import lines; for
 project~14 of the readable edition, 53{,}379 declarations in 6{,}525 files and 26{,}384 import lines;
 for \texttt{abc-lean}, 32{,}093 declarations in the 2{,}511 files under \texttt{src/}; for the folder
 \texttt{grh/} of \texttt{grh-lean}, 23{,}243 declarations in 803 files. The import closure of
@@ -39,7 +39,8 @@ short names; it is neither an upper nor a lower bound for the kernel's cone.
   \rlean{ArithmeticProofFramework.ArakelovDegree} (depth 4) are present. The supplier
   \rlean{ZeroFreeHalfPlane.ModelCondition.filterLocalBox} of Step~\ref{step:suppliers} is absent, because
   the source reaches it through a projection of \rlean{ZeroFreeHalfPlane.existsLift}: an instance of
-  the dot-notation gap. The proof file with its imports is 3{,}707 modules \str{sutherland-p14}.
+  the dot-notation gap. The proof file with its imports is 3{,}707 modules, by the record
+  \cite{sutherland-p14}.
 \end{itemize}
 
 \paragraph{The literature layer.} The count ``13 of 195'' in \S\ref{sec:architecture} follows uses of
@@ -56,7 +57,13 @@ commit or has a modified file, or if a citation key is undefined. The four sourc
 locations and quotations of each are written with their own macros and checked against that source's
 index and files. A control script copies the article, plants one altered quotation, one wrong line number
 and one misspelled name for each of the four sources, a wrong expected commit for each rewriting and one
-undefined citation key, and passes only if the check reports exactly those fifteen failures.
+undefined citation key, and passes only if the check reports exactly those faults: seventeen failures in
+this version, because the two wrong line numbers planted for the November tree and the edition fall on
+locations cited twice. A third script reports any status label left from version 1.3 and any wording that
+dates, outside quotations, names, paths and mathematics, and checks each citation added in version 1.4
+against the place it cites: the phrase the article attributes to the source must stand at that page,
+item or line. Its control plants a label, an ageing word, two wrong cited places and a wrong citation key
+in a copy, and passes only if exactly those failures are reported.
 
 \paragraph{Text scan of the rewritings.} A script strips comments and strings from every \texttt{.lean}
 file and searches for the patterns listed in \S\ref{sec:ourcheck}. Its control plants one instance of
@@ -68,7 +75,7 @@ at its end, and compiled a control copy with a weakened hypothesis, which fails 
 
 \section{Libraries of the November tree}\label{app:libraries}
 
-{\small
+{\small\setlength{\tabcolsep}{4.5pt}
 \begin{tabular}{@{}lrrrrr@{}}
 \toprule
 Library & files & lines & theorems & definitions & \texttt{Statement*.lean}\\

@@ -7,6 +7,8 @@ Four Lean sources are cited:
                                                          and \\rlocs (a path relative to 14-l-function-zeros/src/)
   lsernau/abc-lean, commit 6b1a33c1                      macros \\alean \\aloc \\alocx \\aquote \\stal \\stalx \\staa
   lsernau/grh-lean, commit 72fead10 (folder grh/)        macros \\glean \\gloc \\glocx \\gquote \\stgl \\stglx \\stga
+(The status-label macros \\stl, \\stlx, \\strl, ... of version 1.3 are also read, so that old texts can be
+checked; from version 1.4 the article uses only the location macros, and style.py reports any label left.)
 For the two rewritings, paths are relative to the repository and start with `abc-lean/` or `grh-lean/`
 (so `abc-lean/README.md:8` is a valid location); \\staa and \\stga cite a line that must exist (an
 author's comment or README line), like the ...x variants. \\alocs, \\glocs (a line inside a file) and

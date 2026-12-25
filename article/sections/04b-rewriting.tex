@@ -8,43 +8,35 @@ how far it carries the conventional account of Steps~\ref{step:criterion}--\ref{
 
 \paragraph{What the rewriting is.} It is a separate development, not a version of project~14. Its
 attribution file says that, apart from the definitions and the statements, its Lean files ``were
-written with that release's proofs as a guide'' \staa{abc-lean/ATTRIBUTION.md}{4}, and its README
+written with that release's proofs as a guide'' (\alocx{abc-lean/ATTRIBUTION.md}{4}), and its README
 says that ``the theorems, the idea and the chain of steps are the release's''
-\staa{abc-lean/README.md}{8}. It proves all its 287 theorems in one tree, with 2{,}511 Lean files
+(\alocx{abc-lean/README.md}{8}). It proves all its 287 theorems in one tree, with 2{,}511 Lean files
 under \texttt{src/}; the theorem file for the Riemann hypothesis imports 542 of them (our count from the
-import lines; the record's explorer gives the same number \cite{sutherland-abc}). Its checks are reported in
-\S\ref{sec:abccheck}. Two things make it useful here. Its statements are about Mathlib's objects or
-about objects defined in a few lines. And every file opens with a comment that explains its step in
-mathematical terms. Its README says that the Lean text and these comments were written by an AI
-system \staa{abc-lean/README.md}{6}. We report the comments as the author's claims and check them against the Lean statements where we can.
-By the rewriting's own account, ``Comments and citations are not checked by Lean, and no person has read
-the proof in full'' \staa{abc-lean/README.md}{127}, and no person has checked the citations of the
-literature in its comments \staa{abc-lean/ATTRIBUTION.md}{7}; so the literature that its comments cite,
-which we report below as the author's claims (Stages~A and~B), is cited unchecked by its own account. In this subsection, paths of the rewriting are relative to
-\texttt{abc-lean/src/} unless they start with \texttt{abc-lean/}.
-
-\paragraph{How far we read.} We read in full the top-level proofs of the theorems quoted in Stages~A--C,
-and the proof of the factorization of cyclotomic zeta functions used in Stage~A. The other lemmas they
-apply we read by statement: Hecke's integral formula, Landau's lemma, the Laplace transform of the
-smoothed prime sums, and $\hat w\ne0$. Stage~D states an inequality whose proof is Stage~E. For Stage~E we read
-the statements, the proof of the inequality from its two halves, and the heads of the files of the two
-halves. For Stage~F we read the statements and the file heads only. We did not build the rewriting.
+import lines; the record's explorer gives the same number \cite{sutherland-abc}). Its checks, and its own
+statement that no person has read the proof in full, are reported in \S\ref{sec:abccheck}. Two things
+make it useful here. Its statements are about Mathlib's objects or about objects defined in a few lines.
+And every file opens with a comment that explains its step in mathematical terms. Its README says that
+the Lean text and these comments were written by an AI system (\alocx{abc-lean/README.md}{6}). We report
+what the comments say as the rewriting's own account and check it against the Lean statements where we
+can; the literature that the comments cite in Stages~A and~B is, by the rewriting's own account, unchecked
+(\S\ref{sec:abccheck}). How far we read is said in \S\ref{sec:nocounterpart}. In this subsection, paths of
+the rewriting are relative to \texttt{abc-lean/src/} unless they start with \texttt{abc-lean/}.
 
 \subsubsection*{Stage A. The statements}
 
 \aquote{Theorems.extendedRiemannHypothesis_entire}
 \noindent This is the extended Riemann hypothesis in the form of Step~\ref{step:statement}: $Z$ is the
 entire continuation of $(s-1)\zeta_K(s)$, and its zeros with positive real part lie on the critical
-line. The verification record proves the published \texttt{ExtendedRiemannHypothesis.Statement} from it
-by a Lean bridge of 13 lines, compiled with the rewriting's Mathlib \texttt{fc4f59e5}, not with
-project~14's \texttt{d13f23b7} \str{sutherland-abc} (\S\ref{sec:abccheck}). The same file proves Mathlib's Riemann hypothesis,
+line. Sutherland's record derives the published \texttt{ExtendedRiemannHypothesis.Statement} from it by
+a Lean bridge of 13 lines, compiled with the rewriting's Mathlib (\S\ref{sec:abccheck})
+\cite{sutherland-abc}. The same file proves Mathlib's Riemann hypothesis,
 \alean{Theorems.riemannHypothesis}~:~\mathlib{RiemannHypothesis}
-\stald{Theorems/Riemann.lean}{21}, from the case of the Dirichlet character modulo~$1$ of
+(\alocd{Theorems/Riemann.lean}{21}), from the case of the Dirichlet character modulo~$1$ of
 \alean{Theorems.Bridge.re_eq_half_of_LFunction_eq_zero}
-\stald{Theorems/Bridge/CyclotomicZeta.lean}{134}. That theorem passes from Dedekind zeta
+(\alocd{Theorems/Bridge/CyclotomicZeta.lean}{134}). That theorem passes from Dedekind zeta
 functions of cyclotomic fields to Dirichlet $L$-functions, by the factorization of
 $\zeta_{\mathbb Q(\zeta_N)}$ into Dirichlet $L$-functions up to finitely many Euler factors
-(\alocd{Theorems/Bridge/CyclotomicZeta.lean}{96}) \stc{washington}. So inside one Lean tree
+(\alocd{Theorems/Bridge/CyclotomicZeta.lean}{96}) \cite{washington}. So inside one Lean tree
 the rewriting goes from the extended Riemann hypothesis to Mathlib's statement, the passage that
 \S\ref{sec:bridge} makes for the readable edition with a bridge of its own. Everything reduces to the
 following theorem:
@@ -52,11 +44,11 @@ following theorem:
 \aquote{NumberField.RiemannHypothesis}
 \noindent Here \alean{NumberField.dedekindXi} is the completed zeta function $\xi_K$ of
 Step~\ref{step:hecke}. It is entire, and $\xi_K(1-s)=\xi_K(s)$
-\stald{Lib/LFunction/Dedekind/Completed.lean}{141}. This is Hecke's theorem
-\stc{hecke1917}, here proved from Hecke's integral of a theta series over the Arakelov class group of
+(\alocd{Lib/LFunction/Dedekind/Completed.lean}{141}). This is Hecke's theorem
+\cite{hecke1917}, here proved from Hecke's integral of a theta series over the Arakelov class group of
 $K$ (\alocs{Lib/LFunction/Dedekind/Completed.lean}{125};
 \alocd{Lib/LFunction/Hecke/Theta.lean}{244}), for which the rewriting cites van der Geer
-and Schoof and Tate's thesis \staas{Lib/LFunction/Hecke/Theta.lean}{22}.
+and Schoof and Tate's thesis (\alocs{Lib/LFunction/Hecke/Theta.lean}{22}).
 
 \subsubsection*{Stage B. The Galois closure and the one-sided bound}
 
@@ -71,7 +63,7 @@ one-sided bound for the primes of $L$ (Stages~C--D), and applies this criterion:
 \alean{NumberField.frobeniusVonMangoldt} $L$ $\sigma$) is the sum of $\log\mathrm N\mathfrak Q$ over
 the primes $\mathfrak Q$ of $L$ such that $m$ is a power of the residue characteristic and $\sigma$
 acts as $y\mapsto y^m$ modulo $\mathfrak Q$
-\stald{Lib/LFunction/Artin/Frobenius.lean}{124}. The weight $w$
+(\alocd{Lib/LFunction/Artin/Frobenius.lean}{124}). The weight $w$
 (\alean{Mellin.autocorrelation}, \alocd{Lib/Analysis/Mellin/Window.lean}{63}) is the
 multiplicative autocorrelation $w(y)=\int_0^\infty\varphi(y\mu)\varphi(\mu)\,d\mu$ of a trapezoid
 $\varphi$ (\alean{Mellin.trapezoid}, \alocd{Lib/Analysis/Mellin/Window.lean}{59}), which
@@ -86,7 +78,7 @@ $\kappa=\int_0^\infty w$, the hypothesis says
 For an unramified prime $p$ with Frobenius class $C_p$, the definition gives
 $\Lambda_\sigma(p)=\frac{|G|}{|C_p|}\log p$ if $\sigma\in C_p$ and $0$ otherwise (our computation): the
 $\Lambda_\sigma$ average to $\Lambda$ over $\sigma\in G$, and by Chebotarev's theorem each has density
-one \stc{chebotarev}. So \eqref{eq:onesided} asks that the prime powers in each Frobenius class never
+one \cite{chebotarev}. So \eqref{eq:onesided} asks that the prime powers in each Frobenius class never
 exceed their expected number by more than an error $C\sqrt X\log X$. It asks nothing from below.
 
 \paragraph{The criterion is classical.} We read its proof in full
@@ -95,9 +87,10 @@ exceed their expected number by more than an error $C\sqrt X\log X$. It asks not
 \alocd{Lib/LFunction/Artin/OneSidedBound.lean}{213},
 \alocd{Lib/LFunction/Artin/OneSidedBound.lean}{228},
 \alocd{Lib/LFunction/Artin/OneSidedBound.lean}{267}). In conventional terms it runs as
-follows \stc{montgomery-vaughan}.
+follows \cite{montgomery-vaughan}.
 \begin{enumerate}[label=(\roman*)]
-\item For a class function $\chi$ on $G$ put $E_\chi(u)=\frac1{|G|}\sum_\sigma\chi(\sigma)\,e_\sigma(u)\,e^{u/2}$.
+\item For a class function $\chi$ on $G$ put
+  \[E_\chi(u)=\frac1{|G|}\sum_\sigma\chi(\sigma)\,e_\sigma(u)\,e^{u/2}.\]
   Its Laplace transform $\int_0^\infty E_\chi(u)e^{-su}\,du$ is $-\hat w(s)\,f'(s)/f(s)$, up to a function
   holomorphic on $\operatorname{Re}s>0$. Here $f(s)=(s-1)^rL(s,\chi,L/\mathbb Q)$ with $r$ the mean of
   $\chi$, and $\hat w$ is the Mellin transform of $w$.
@@ -114,16 +107,17 @@ follows \stc{montgomery-vaughan}.
   (\alocd{Lib/Analysis/Mellin/Window.lean}{258}), $n=0$.
 \item For $\chi$ the permutation character of $G$ on the cosets of $H=\mathrm{Gal}(L/K)$,
   $L(s,\chi)=\zeta_K(s)$. Zeros with $\operatorname{Re}s\ge1$ are excluded
-  (\alocd{Lib/LFunction/Dedekind/Zeros.lean}{81}) \stc{landau1903}, and the functional
+  (\alocd{Lib/LFunction/Dedekind/Zeros.lean}{81}) \cite{landau1903}, and the functional
   equation reflects the half-plane $\operatorname{Re}s>\frac12$ to $\operatorname{Re}s<\frac12$.
 \end{enumerate}
 No lower bound for the prime sums is assumed. The upper bounds for all classes, together with what is
-known about $\zeta$ alone, control each class from both sides. This is the role we gave to sub-step~(c)
-of Step~\ref{step:criterion}, which the rewriting carries out by Landau's theorem in place of the $L^1$
-statements of project~14 \sti. We read it as the number-field form of an observation in Bombieri's account of Stepanov's method
-\sti. The observation itself is classical: for curves over finite fields an upper bound for the number
-of points over every finite extension suffices \stc{bombieri-stepanov}. The rewriting names Bombieri and Landau for
-these two points itself \staas{New/Zeta/RiemannHypothesis/Main.lean}{16}; its references are at
+known about $\zeta$ alone, control each class from both sides. In our reading, this is the role we gave
+to sub-step~(c) of Step~\ref{step:criterion}, which the rewriting carries out by Landau's theorem in place
+of the $L^1$ statements of project~14. We also read it as the number-field form of an observation in
+Bombieri's account of Stepanov's method. The observation itself is classical: for curves over finite
+fields an upper bound for the number of points over every finite extension suffices
+\cite{bombieri-stepanov}. The rewriting names Bombieri and Landau for these two points itself
+(\alocs{New/Zeta/RiemannHypothesis/Main.lean}{16}); its references are at
 \alocs{Lib/LFunction/Artin/OneSidedBound.lean}{31}.
 
 \subsubsection*{Stage C. The ladder bound}
@@ -140,7 +134,8 @@ The proof of the one-sided bound from it takes a few lines
 $N=2$, $y=(1,1)$, $\tau=(\sigma,1)$, $x=u$ gives $e_\sigma(u)\le C(3u+2\log2)\le5Cu$ for
 $u\ge\log(2q)$. For smaller $u$ the smoothed sum is empty, because the primes up to $Q\ge(2q)^2$ are left
 out. So the Riemann hypothesis uses the ladder bound only for two scales; larger $N$ serve the
-rewriting's proof of Artin's conjecture \staas{New/Zeta/RiemannHypothesis/ErrorTerms.lean}{32}.
+rewriting's proof of Artin's conjecture, as its comment says
+(\alocs{New/Zeta/RiemannHypothesis/ErrorTerms.lean}{32}).
 \aquote{ExplicitFormula.exists_hasLadderBound}
 \noindent Its proof, read in full (\alocd{New/Zeta/RiemannHypothesis/ErrorTerms.lean}{62}), is
 an elementary rearrangement of the next inequality. Both sides are quadratic forms in amplitudes
@@ -148,6 +143,19 @@ $h_i$; with $h_i=y_i/\sqrt{s_i}$, the coefficient of $y_iy_j$ ($j<i$) on the lef
 is $e_{\tau_j\tau_i^{-1}}((i-j)x)$ plus a nonnegative term, and the diagonal terms join the error.
 
 \subsubsection*{Stage D. The Castelnuovo--Severi inequality for primes}
+
+\paragraph{The idea, in the rewriting's words.} In the rewriting's overview, a height like Arakelov's
+``on a space of filtrations that read p-adic digits supplies the product formula'', and ``for Riemann the
+same height bounds sums over primes, by an inequality like Castelnuovo--Severi's in Weil's proof for
+curves'' (\alocx{abc-lean/README.md}{98}). The model is classical. For a curve $C$ of genus $g$ over
+$\mathbb F_q$, the points of $C$ over $\mathbb F_q$ are the fixed points of Frobenius, that is, the
+intersection of its graph with the diagonal on the surface $C\times C$. Weil bounded that intersection
+number by an inequality for divisors on $C\times C$, the Castelnuovo--Severi inequality, and obtained
+$|\#C(\mathbb F_q)-q-1|\le2g\sqrt q$, the Riemann hypothesis for the curve. A number field gives no such
+surface. In our reading, the inequality below is built so that sums over primes take the place of
+intersection numbers and two integrals of a test function take the place of the two degrees of a divisor;
+the rewriting's own comparison, given after the statement, says the same.
+
 
 \aquote{ExplicitFormula.exists_castelnuovoSeveri}
 \aquote{ExplicitFormula.primeSide}
@@ -168,22 +176,25 @@ those on the sheet $\tau$ (\alean{ExplicitFormula.Ladder.trapezoids},
 $D\cdot D\le 2d_1d_2$ for a divisor $D$ of bidegree $(d_1,d_2)$ on the square of a curve, which Weil
 used to prove the Riemann hypothesis for curves over finite fields: $f$ plays $D$, the left side half
 of $D\cdot D$ without the diagonal, and the two integrals play $d_1$ and $d_2$
-\staas{New/Zeta/CastelnuovoSeveri.lean}{19}; the error term, $\int f^2\,d\mu$ up to a logarithmic factor, stands for the diagonal terms \staas{New/Zeta/PrimeSide/Defs.lean}{46}. It also says that Weil's explicit
-formula is not used in the proof \staas{New/Zeta/PrimeSide/Defs.lean}{8}.
+(\alocs{New/Zeta/CastelnuovoSeveri.lean}{19}); the error term, $\int f^2\,d\mu$ up to a logarithmic
+factor, stands for the diagonal terms (\alocs{New/Zeta/PrimeSide/Defs.lean}{46}). It also says that
+Weil's explicit formula is not used in the proof (\alocs{New/Zeta/PrimeSide/Defs.lean}{8}).
 
 \paragraph{Our reading.} The left side of \eqref{eq:cs} is half the prime side of Weil's explicit formula
 for the test function $f\star f$, the multiplicative autocorrelation of $f$, extended to the sheets
-$\tau\in G$ (that is, to Artin $L$-functions of $L$), and the product of the two integrals is the term of each of the two poles \sti. For
+$\tau\in G$ (that is, to Artin $L$-functions of $L$), and the product of the two integrals is the term
+of each of the two poles. For
 $g=f\star f$, $g(y)=\int_0^\infty f(y\mu)f(\mu)\,d\mu$, one has $g(1/y)=y\,g(y)$, so the prime terms at
 $m$ and at $1/m$ are equal, and $\int_0^\infty g(y)\,dy=\int_0^\infty g(y)\,dy/y=\int f\,d\mu\int f\,d\mu/\mu$
-(our computation); the rewriting says the same \staas{New/Zeta/PrimeSide/Defs.lean}{42}
-\staas{New/Zeta/PrimeSide/Defs.lean}{185}. Weil showed that the Riemann hypothesis is equivalent to the positivity
-of a quadratic functional built from the explicit formula on such test functions \stc{weil-explicit}.
+(our computation); the rewriting says the same (\alocs{New/Zeta/PrimeSide/Defs.lean}{42},
+\alocs{New/Zeta/PrimeSide/Defs.lean}{185}). Weil showed that the Riemann hypothesis is equivalent to the
+positivity of a quadratic functional built from the explicit formula on such test functions
+\cite{weil-explicit}.
 Inequality \eqref{eq:cs} is a one-sided inequality of that kind, for test functions made of trapezoids
 at geometric scales, with a loss of the size of the diagonal; and its case $N=2$ is already enough for
-the Riemann hypothesis, by Stages~B and~C \sti. In Weil's proof for curves the analogous inequality
-is the Castelnuovo--Severi inequality on $C\times C$ \stc{weil-curves}, which is now usually derived from
-the Hodge index theorem \stcs. The rewriting proves \eqref{eq:cs} without any surface: the rest of its proof is
+the Riemann hypothesis, by Stages~B and~C. In Weil's proof for curves the analogous inequality
+is the Castelnuovo--Severi inequality on $C\times C$ \cite{weil-curves}, which is usually derived from
+the Hodge index theorem. The rewriting proves \eqref{eq:cs} without any surface: the rest of its proof is
 about a substitute for one.
 
 \subsubsection*{Stage E. One sum of heights, bounded from both sides}
@@ -198,110 +209,110 @@ heights of ``digit points'', \alean{HeightUpperBound.exists_nearHeightLEOn_windo
 sums, \alean{ExplicitFormula.Ladder.primeSide_le_of_nearHeightLEOn}
 (\alocd{New/Zeta/HeightLowerBound/Main.lean}{475};
 \alocs{New/Zeta/CastelnuovoSeveri.lean}{130}). The rest of the proof is the bookkeeping that adds up their
-error terms. The plan, in the rewriting's words \staas{New/Zeta/CastelnuovoSeveri.lean}{25}:
+error terms. The plan, in the rewriting's words (\alocs{New/Zeta/CastelnuovoSeveri.lean}{25}):
 \begin{enumerate}[label=(\arabic*)]
 \item Replace the trapezoids by counts of $n_i$ windows $(l,ql]$, and take one random vector $V$ of
   algebraic integers of $L$ whose conjugates are at most $e^z$ in absolute value. The windows at
   scale $i$, read as numbers of ``digits'' of the conjugates $\tau V$, give a digit point $y_i$ of the
   cone, a limit of filtrations; no expansion of $V$ in any base is taken.
 \item \emph{Upper bound}: $\sum_i H(y_i)\le z\int f\,d\mu$ up to errors, for a height $H$ on the cone
-  \staas{New/Zeta/CastelnuovoSeveri.lean}{29}; this ``plays $\log|\tau v|\le z$'' for an algebraic
+  (\alocs{New/Zeta/CastelnuovoSeveri.lean}{29}); this ``plays $\log|\tau v|\le z$'' for an algebraic
   integer $v$.
 \item \emph{Lower bound}: heights are nonnegative and subadditive, also after the lattices at a prime
   are moved, so $\sum_iH(y_i)$ is at least a sum over primes $\mathfrak p$ of
   $\log\mathrm N\mathfrak p/[L:\mathbb Q]$ times ``local gains'', which play local intersection numbers;
-  this takes the place of the Hodge index theorem \staas{New/Zeta/CastelnuovoSeveri.lean}{31}.
+  this takes the place of the Hodge index theorem (\alocs{New/Zeta/CastelnuovoSeveri.lean}{31}).
 \item At a prime $\mathfrak p$ over $p>Q$ the local gain is at least Weil's term
   $\sum_j\int f_\tau(p^j\mu)\,f_{c^j\tau}(\mu)\,d\mu$, with $c$ a Frobenius element at $\mathfrak p$:
   digits at $(\tau,p\mu)$ and at $(c\tau,\mu)$ are orthogonal over $L$, but after reduction at
   $\mathfrak p$ the first acts as one more digit at the place of the second
-  \staas{New/Zeta/CastelnuovoSeveri.lean}{37}.
+  (\alocs{New/Zeta/CastelnuovoSeveri.lean}{37}).
 \item $V$ must be uniform modulo high powers of all these primes, so it is large; the primes over $Q$
   pay this back, because $V$ is also uniform modulo a power $Q^r$
-  \staas{New/Zeta/CastelnuovoSeveri.lean}{44}.
+  (\alocs{New/Zeta/CastelnuovoSeveri.lean}{44}).
 \item So $B/d+r\log Q\int f\,d\mu\le\sum_iH(y_i)$ up to errors, the ``index inequality''
   (\alocd{New/Zeta/HeightLowerBound/Main.lean}{326}); compared with (2), the terms in $r$
   cancel and $B\le\int f\,d\mu\int f\,d\mu/\mu$ up to errors remains
-  \staas{New/Zeta/CastelnuovoSeveri.lean}{51}. Here $B$ is the left side of \eqref{eq:cs} and
+  (\alocs{New/Zeta/CastelnuovoSeveri.lean}{51}). Here $B$ is the left side of \eqref{eq:cs} and
   $d=[L:\mathbb Q]$.
 \end{enumerate}
-The cone ``plays the divisor classes on the square of a curve'' \staas{New/Lift/FiltrationCone/Defs.lean}{133}.
+The cone ``plays the divisor classes on the square of a curve'' (\alocs{New/Lift/FiltrationCone/Defs.lean}{133}).
 
-\paragraph{Our reading.} The shape is the classical one of size against divisibility \sti: an object
+\paragraph{Our reading.} The shape is the classical one of size against divisibility: an object
 is built whose height is bounded above by its size, step (2), and below by its divisibility at many
 primes, steps (3)--(4), and the two bounds are joined by a product formula. The rewriting gives the
-model case itself \staas{New/Zeta/LocalGain.lean}{28}: for a nonzero algebraic integer $a$ of $L$, the
+model case itself (\alocs{New/Zeta/LocalGain.lean}{28}): for a nonzero algebraic integer $a$ of $L$, the
 product formula gives $\sum_{\mathfrak p}\operatorname{ord}_{\mathfrak p}(a)\log\mathrm N\mathfrak p\le
 [L:\mathbb Q]\log\overline{|a|}$, with $\overline{|a|}$ the largest absolute value of a conjugate of $a$:
-the norm of $a$ is a nonzero integer, the basic inequality behind Liouville's theorem \stcs. In Stepanov's method for curves the same shape appears: an
+the norm of $a$ is a nonzero integer, the basic inequality behind Liouville's theorem. In Stepanov's method for curves the same shape appears: an
 auxiliary function vanishing to high order at the points fixed by Frobenius, whose degree bounds their
-number \stc{bombieri-stepanov}. Step~(4) is where Frobenius enters, as the map $y\mapsto y^p$ modulo a
+number \cite{bombieri-stepanov}. Step~(4) is where Frobenius enters, as the map $y\mapsto y^p$ modulo a
 prime over $p$; the same map is behind the Frobenius condition of project~14's bundle
-(Step~\ref{step:bundle}) \sti. What we cannot give is a conventional counterpart of the object to which
-the argument is applied, the cone with its height and its digit points, or of the proofs of the two
-bounds, which we have read only by statement and plan.
+(Step~\ref{step:bundle}). What we cannot give here is listed in \S\ref{sec:nocounterpart}.
 
 \subsubsection*{Stage F. Where the cone comes from}
 
 The cone is made from an \emph{adelic model} of $L$:
 \aquote{AdelicModel.nonempty}
-\noindent By the theorem's own description \staas{New/Model/Adelic/Main.lean}{77}, an adelic model
+\noindent By the theorem's own description (\alocs{New/Model/Adelic/Main.lean}{77}), an adelic model
 (\alocd{New/Model/Adelic/Defs.lean}{52}) is a Gaussian model, a module whose subspaces have a real
 dimension, with filtrations that imitate Gaussian variables; with lattices at every prime; and with a
 height on the subspaces definable from the filtrations, which adds over direct sums and rises by at most
 the size of the equations less their index when integral equations are imposed. The
 rewriting calls it ``the analogue of a Hermitian vector bundle over $\mathcal O_K$ with its Arakelov
-degree'' \staas{New/Model/Adelic/Main.lean}{81}. The height is ``like the logarithm of Schmidt's
+degree'' (\alocs{New/Model/Adelic/Main.lean}{81}). The height is ``like the logarithm of Schmidt's
 height'', Hadamard's inequality for integral matrices takes the place of an archimedean norm, and a
-degree derived from it satisfies a slope inequality \staas{New/Model/Adelic/Main.lean}{8}; this is
-the shape of the Arakelov degree in project~14 (Step~\ref{step:bundle}) \sti. The model is reached through steps~1--5 and~6(a) of the rewriting's overview, which lists its steps
-with the file whose head explains each \staa{abc-lean/README.md}{100} and says that the Riemann
-hypothesis ``follows from steps 1--5, 6(a) and 7'' \staa{abc-lean/README.md}{124}; step~7 is the
+degree derived from it satisfies a slope inequality (\alocs{New/Model/Adelic/Main.lean}{8}); in our
+reading, this is the shape of the Arakelov degree in project~14 (Step~\ref{step:bundle}). The model is
+reached through steps~1--5 and~6(a) of the rewriting's overview, which lists its steps with the file whose
+head explains each (\alocx{abc-lean/README.md}{100}) and says that the Riemann hypothesis ``follows from
+steps 1--5, 6(a) and 7'' (\alocx{abc-lean/README.md}{124}); step~7 is the
 inequality of Stage~D:
 \begin{enumerate}[label=\arabic*.]
 \item \emph{Seed}: a functional on tensors over $\mathcal O_K$, multiplicative and monotone like the
   rank, whose values on identity matrices define a metric that is not a tree metric
-  \staas{New/Seed/Main.lean}{15}. It is proved by contradiction, through a diagonal argument on counts of
+  (\alocs{New/Seed/Main.lean}{15}). It is proved by contradiction, through a diagonal argument on counts of
   planar graphs ``as in the hierarchy theorems of complexity theory''
-  \staas{New/Seed/Main.lean}{21}.
+  (\alocs{New/Seed/Main.lean}{21}).
 \item \emph{Geodesic functional}: such a functional on tensors placed in a normed plane obeys a
-  Liouville inequality \staas{New/Model/Geodesic/Main.lean}{21}.
+  Liouville inequality (\alocs{New/Model/Geodesic/Main.lean}{21}).
 \item \emph{Gaussian model}: from it, a real-valued rank and a log-volume of matrices over $K$, obtained
-  as a limit, which define the Gaussian model \staas{New/Model/Gaussian/Main.lean}{7}.
+  as a limit, which define the Gaussian model (\alocs{New/Model/Gaussian/Main.lean}{7}).
 \item \emph{Adelic model}: lattices at the primes and the height (the theorem above).
 \item \emph{Digits}: the information in a random residue modulo $p^n$ has a spectral decomposition, so
   that each digit can be weighted by a function of a real variable $\mu$
-  \staas{New/ModP/SpectralMeasure/Main.lean}{8}, with
-  $\langle\zeta(a),\zeta(b)\rangle=\sum_i\int a_ib_i\,d\mu/\mu$ \staas{New/ModP/SpectralMeasure/Main.lean}{50}.
+  (\alocs{New/ModP/SpectralMeasure/Main.lean}{8}), with
+  $\langle\zeta(a),\zeta(b)\rangle=\sum_i\int a_ib_i\,d\mu/\mu$ (\alocs{New/ModP/SpectralMeasure/Main.lean}{50}).
 \item[6(a).] \emph{Lift}: filtrations by weighted digits, defined modulo large primes, are reductions of points
-  over the number field, where they have heights \staas{New/Lift/FullNorm/Main.lean}{7}; the height is
-  nonnegative, vanishes on information points and is subadditive \staas{New/Lift/FullNorm/Main.lean}{61}.
+  over the number field, where they have heights (\alocs{New/Lift/FullNorm/Main.lean}{7}); the height is
+  nonnegative, vanishes on information points and is subadditive (\alocs{New/Lift/FullNorm/Main.lean}{61}).
 \end{enumerate}
 In the README's summary, ``the space is not constructed explicitly: it exists by a diagonal argument on
-planar tensor networks, duality and ultralimits'' \staa{abc-lean/README.md}{98}. None of steps~1--5 and~6(a) has a conventional counterpart we can give; we know of no published construction of such an object
-\sti.
+planar tensor networks, duality and ultralimits'' (\alocx{abc-lean/README.md}{98}). None of steps~1--5
+and~6(a) has a conventional counterpart we can give; we know of no published construction of such an
+object.
 
 \subsubsection*{The rewriting and project 14, step by step}
 
 Table~\ref{tab:rewriting} sets the steps of \S\ref{sec:mainline} beside their counterparts in the
 rewriting. A counterpart is a declaration with the same role in the proof. Where the table says more
 than that, the column ``Relation'' gives what we compared; we have not matched the two proofs below the
-statements we quote, and the rewriting's own account is that it was written with the release's proofs
-as a guide.
+statements we quote, and the rewriting was written with the release's proofs as a guide (see the start
+of this subsection).
 
 \begin{table}[htbp]
 \centering\small
 \renewcommand{\arraystretch}{1.2}
 \caption{The steps of project~14 (\S\ref{sec:mainline}) and their counterparts in \texttt{abc-lean}
 \cite{abclean}. Paths of \texttt{abc-lean} are relative to \texttt{abc-lean/src/}. The relations are our
-reading \sti, except where a label says otherwise.}\label{tab:rewriting}
+reading, except where a source is named.}\label{tab:rewriting}
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.17\linewidth} >{\raggedright\arraybackslash}p{0.33\linewidth} >{\raggedright\arraybackslash}X@{}}
 \toprule
 Step of project~14 & Counterpart in \texttt{abc-lean} & Relation\\
 \midrule
 \ref{step:statement}. Statement & \alean{Theorems.extendedRiemannHypothesis_entire}
   (\alocs{Theorems/Riemann.lean}{57}) & the published statement, compiled with the rewriting's Mathlib, follows from it by a Lean bridge
-  \str{sutherland-abc}\\
+  in Sutherland's record \cite{sutherland-abc}\\
 \ref{step:hecke}. Hecke & \alean{NumberField.dedekindXi_one_sub}
   (\alocs{Lib/LFunction/Dedekind/Completed.lean}{141}) & the same theorem, proved through the Arakelov
   class group\\

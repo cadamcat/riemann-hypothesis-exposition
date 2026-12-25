@@ -3,7 +3,7 @@ The checked target of the readable edition is \texttt{ExtendedRiemannHypothesis.
 Mathlib's \mathlib{RiemannHypothesis}. The verification record of the release as received gives a Lean
 bridge from the published statement to the extended Riemann hypothesis of Formal Conjectures, for
 every number field in \texttt{Type} (\texttt{ERHBridge.fc\_of\_alpoge}, with the three standard axioms;
-the record notes that a bridge ``is not a check of any proof'') \str{sutherland-bridges}. Neither that
+the record notes that a bridge ``is not a check of any proof'') \cite{sutherland-bridges}. Neither that
 file nor the edition states a Lean theorem from the published statement to Mathlib's
 \mathlib{RiemannHypothesis} (the direct route of \S\ref{sec:editioncheck} is in a file outside the
 checked targets). We wrote and checked one. The file \texttt{bridge/ERHImpliesRH.lean} of this article's repository copies the published
@@ -12,8 +12,9 @@ definition verbatim, imports only Mathlib, and proves
 theorem ERHBridge.riemannHypothesis_of_extendedRiemannHypothesis
     (h : ExtendedRiemannHypothesis.Statement) : RiemannHypothesis
 \end{Verbatim}
-\noindent \stus. We compiled it with Lean v4.34.1 against Mathlib at commit \texttt{d13f23b7}, the
-versions of project~14, and \texttt{\#print axioms} reports \texttt{propext}, \texttt{Classical.choice}
+\noindent This is the one Lean statement in the article that we compiled ourselves. We compiled it
+with Lean v4.34.1 against Mathlib at commit \texttt{d13f23b7}, the versions of project~14, and
+\texttt{\#print axioms} reports \texttt{propext}, \texttt{Classical.choice}
 and \texttt{Quot.sound}. As a control, the same file with the hypothesis weakened (the condition
 $0<\operatorname{Re}s$ on the zeros replaced by $1<\operatorname{Re}s$) fails to compile, at the step
 that uses it. The proof takes $F=\mathbb Q$. It shows that $\mathcal O_{\mathbb Q}$ has exactly one ideal
@@ -21,7 +22,7 @@ of each norm $n\ge1$, so that Mathlib's \mathlib{NumberField.dedekindZeta} $\mat
 \mathlib{riemannZeta} on $\operatorname{Re}s>1$; that the entire function $Z$ then equals
 $(s-1)\zeta(s)$ on $\mathbb C\setminus\{1\}$, by the identity theorem; that $\zeta$ has no zeros on
 $\operatorname{Re}s>\frac12$; and, by the functional equation, that every zero with
-$\operatorname{Re}s<\frac12$ is trivial \stcs. The bridge adds nothing to the checks of the edition's target. Its
+$\operatorname{Re}s<\frac12$ is trivial. The bridge adds nothing to the checks of the edition's target. Its
 hypothesis is our copy of the published definition, so the two results combine as mathematics; combining
 them in one Lean environment would need a build of the edition, which we did not do. The rewriting
 \texttt{abc-lean} makes the corresponding passage inside its own tree: it proves Mathlib's

@@ -6,10 +6,10 @@ source where we could. Three kinds of evidence appear: a node of the main chain 
 matches and which lies in our estimate of the dependency cone of \lean{riemannHypothesis}
 (\emph{name}; method in Appendix~\ref{app:method}); and \emph{not located}. A name match shows that a
 declaration with that name exists and is reached by the reference graph, not that it carries the
-item's mathematics. All placements are interpretations.
+item's mathematics. All placements are our reading.
 
 {\small
-\begin{longtable}{@{}p{0.3cm}p{5.2cm}p{7.6cm}p{1.2cm}@{}}
+\begin{longtable}{@{}p{0.4cm}p{5.1cm}p{7.6cm}p{1.2cm}@{}}
 \caption{Remark items 1--20 (paraphrased) and their places in the source.}\label{tab:remark}\\
 \toprule
 \# & Item & Location in the source & Evidence\\
@@ -67,13 +67,13 @@ item's mathematics. All placements are interpretations.
 }
 
 Item 19 deserves a remark. In the module \nolinkurl{Formalism/BehrendSets/Statement.lean}, the
-proposition \lean{Formalism.BehrendSets.BehrendBound} \stl{src/Formalism/BehrendSets/Statement.lean}{54}
-asks for a constant $C>0$ such that for every $K,N\ge1$ there is $T\subseteq[0,N)$ of cardinality at
+proposition \lean{Formalism.BehrendSets.BehrendBound}
+(\leanloc{src/Formalism/BehrendSets/Statement.lean}{54}) asks for a constant $C>0$ such that for every $K,N\ge1$ there is $T\subseteq[0,N)$ of cardinality at
 least $N\exp(-C\sqrt{\log N\log(K+1)})$ in which every solution of
 $\alpha x_1+\beta x_2+\gamma x_3=0$ with non-zero integer coefficients of absolute value at most $K$
 that sum to zero has $x_1=x_2=x_3$. The same file defines \lean{Formalism.BehrendSets.ShortOrdLin},
 a weighted sum bound restricted to small Frobenius orders in the real $2$-power cyclotomic tower.
 Its fourteen modules are imported
 only by one module of \nolinkurl{Formalism/GL3MeanSquares}, whose declarations are also outside our cone
-estimate. If the kernel's exact cone confirms this, the Behrend construction is not used by the proof
-of \lean{riemannHypothesis} as published.
+estimate. So, by our estimate, which is not the kernel's exact cone (Appendix~\ref{app:method}), the
+Behrend construction is not used by the proof of \lean{riemannHypothesis} as published.

@@ -7,7 +7,8 @@ Mathlib Initiative \cite{leanfro-mathlib}, the verification records of A.~Suther
 the readable edition's \texttt{VERIFICATION.md} \cite{edition-verification}, and the README files of the two
 rewritings \cite{grhlean,abclean}. All of them were read on
 24 December 2026; the record pages give the times of their last updates, quoted below. Except
-in \S\ref{sec:ourcheck}, every check in this section is \sttag{reported by the checker}.
+in \S\ref{sec:ourcheck}, every check in this section is one that a record reports and that we did not
+repeat.
 
 \subsection{Four Lean developments}\label{sec:three}
 
@@ -48,7 +49,7 @@ Shorter rewriting (\texttt{abc-lean}) & \texttt{lsernau/abc-lean}, commit \textt
 The extended Riemann hypothesis for $F=\mathbb Q$ is the Riemann hypothesis, and for
 $F=\mathbb Q(\zeta_N)$ it gives the generalized Riemann hypothesis for the Dirichlet $L$-functions
 modulo $N$, because $\zeta_{\mathbb Q(\zeta_N)}(s)=\prod_{\chi\bmod N}L(s,\chi^\ast)$ with $\chi^\ast$
-the primitive character inducing $\chi$ \stc{washington}. So the December statement contains the
+the primitive character inducing $\chi$ \cite{washington}. So the December statement contains the
 November ones mathematically. The step from the one to the other is not part of the published
 statements; \S\ref{sec:ourcheck} reports a Lean proof of it for the Riemann hypothesis.
 
@@ -71,7 +72,10 @@ The record's summary, updated on 24 December 2026, adds that ``the Alpöge--Clau
 remains unconfirmed by ordinary mathematical assessment'', with the caveat: ``The available public
 exposition and assessments do not provide a settled conventional account of why the claimed proof
 establishes the theorem.'' The summary cites further reports, which this article does not consult
-(\S\ref{sec:sources}). Sections~\ref{sec:mainline}--\ref{sec:map} are our answer to that caveat for
+(\S\ref{sec:sources}): articles in Scientific American and in Science, and an audit of the claimed Lean
+proof deposited on Zenodo \cite{mathdb}. The record also lists an earlier attempt on the problem by an
+unreleased research version of Claude, dated 16 August 2026 and marked ``partial'', with the note that
+Anthropic ``reports a 67.2\% critical-line proportion for zeta zeros'' \cite{mathdb}. Sections~\ref{sec:mainline}--\ref{sec:map} are our answer to that caveat for
 the December proof, as far as the Lean source allows.
 
 \subsection{The November tree}\label{sec:joint}
@@ -80,11 +84,13 @@ the December proof, as far as the Lean source allows.
 Initiative published a joint statement, ``Lean verification of the Riemann Hypothesis''
 \cite{leanfro-mathlib}. It certifies ``that both the statement and the proof of the Riemann
 Hypothesis are correct'' and gives four criteria, taken from a post on the Xena Project blog, with
-how each is met (Table~\ref{tab:criteria}). It is issued in the name of the two organizations and
-names no individual signatories. It lists no axiom check and no identifiers (archive hash, export
+how each is met (Table~\ref{tab:criteria}); the post, of 12 November 2026, is linked from the
+statement. It is issued in the name of the two organizations and names no individual signatories; it
+thanks everyone in the community who provided resources for the verification, with a link to a
+discussion on the Lean Zulip \cite{leanfro-mathlib}. It lists no axiom check and no identifiers (archive hash, export
 hash, Lean or Mathlib version); the verification record below gives both. It describes no human
-reading of the argument, and closes by looking forward to activity in the mathematical community
-that will ``help explain the new ideas in this proof''.
+reading of the argument, and closes: ``We look forward to all the activity in the mathematical
+community that will help explain the new ideas in this proof.'' 
 
 \begin{table}[htbp]
 \centering\small
@@ -115,7 +121,7 @@ Criterion & How it is met, according to the statement\\
 
 \FloatBarrier
 \paragraph{The verification record, final.}\label{sec:record} Version 1.2 of this article reported
-Sutherland's record as of 21 November, 12:55 UTC, when two checks of the main proof were still running.
+Sutherland's record as of 21 November, 12:55 UTC, when two checks of the main proof had not finished.
 The record was last updated on 27 November 2026, 17:27 UTC, and says ``All checks have finished''
 \cite{sutherland-grh}. Table~\ref{tab:verification} lists its checks. Every check that gives a verdict
 accepts. The archive checked has the SHA-256 hash of \S\ref{sec:reading}; Lean v4.33.1 and Mathlib
@@ -243,7 +249,7 @@ H_n+e^{H_n}\log H_n$ for every $n\ge1$ (Lagarias), and a ``corrected ideal Robin
 every cyclotomic field, which the record derives from \lean{LFunction_eq_zero_re} through a theorem of
 Robin1984 whose hypothesis is word for word the statement proved in \texttt{Main.lean}. Here
 $\sigma(n)$ is the sum of the divisors of $n$ and $H_n$ the $n$-th harmonic number; Robin's and
-Lagarias's inequalities are each equivalent to the Riemann hypothesis \stcs. The three theorems use
+Lagarias's inequalities are each equivalent to the Riemann hypothesis. The three theorems use
 only the three standard axioms; con-leche \texttt{-{}-compare}, con-ron \texttt{-{}-compare}, con-leche
 and nanoda accept them, and Robin1984 on its own passed the same kinds of checks. The record prints
 the fully elaborated statements of the first two (\texttt{pp.all}), and notes that they ``still rely
@@ -266,11 +272,11 @@ textually those of the November tree, but the Mathlib underneath is later. In th
 statements ``are word for word those of the original proof and are built from the same top-level
 definitions, but they are statements about a later Mathlib, and we have not checked formally that the
 two versions are equivalent''. The record also derives Schoenfeld's explicit bound
-$|\psi(x)-x|<\sqrt{x}\log^2x/(8\pi)$ for $x\ge73.2$ \stc{schoenfeld} as a Lean theorem from the compact
+$|\psi(x)-x|<\sqrt{x}\log^2x/(8\pi)$ for $x\ge73.2$ \cite{schoenfeld} as a Lean theorem from the compact
 edition and a separate formalization of the equivalence. The shorter proof says of itself that it
 ``follows that proof's method; many steps are proved by other arguments''
-\stga{grh-lean/grh/README.md}{10}, and that it ``has passed machine checks only \dots\ No mathematician
-has read it through, and no paper comes with it'' \stga{grh-lean/README.md}{33}. \S\ref{sec:rewritings}
+(\glocx{grh-lean/grh/README.md}{10}), and that it ``has passed machine checks only \dots\ No mathematician
+has read it through, and no paper comes with it'' (\glocx{grh-lean/README.md}{33}). \S\ref{sec:rewritings}
 reads its main line from its reading guide and its top files.
 
 \subsection{The December release and its readable edition}\label{sec:editioncheck}
@@ -303,11 +309,11 @@ published statements; the record notes that the authors did not announce them as
 proves, in the record's words, that ``for every finite-dimensional complex representation of a finite
 Galois group of number fields, $(s-1)^{\dim V^G}L(s,\rho)$ is entire with all zeros in
 $\operatorname{Re}s>0$ on the critical line''; \nolinkurl{ArtinRegularizedHolomorphy} proves the
-entireness alone, with the existence of the Euler factors. Both pass all eight checks of the
-published statements, with the three standard axioms only
-\str{sutherland-further,edition-verification}. For the trivial representation, $L(s,\rho)$ is the
-Dedekind zeta function of the base field, so the first contains the extended Riemann hypothesis
-\sti. We read neither statement file; this article follows the main line of the published statement.
+entireness alone, with the existence of the Euler factors. The record reports that both pass all eight checks of
+the published statements, with the three standard axioms only
+\cite{sutherland-further,edition-verification}. For the trivial representation, $L(s,\rho)$ is the
+Dedekind zeta function of the base field, so in our reading the first contains the extended Riemann
+hypothesis. We read neither statement file; this article follows the main line of the published statement.
 
 \begin{table}[htbp]
 \centering\small
@@ -355,9 +361,9 @@ statements say what is intended is a separate question, not settled here'' \cite
 For the extended Riemann hypothesis, \S\ref{sec:mainline} (Step~\ref{step:statement}) reads the
 statement.
 
-Two remarks of the edition bear on reading it. On 18 December its README added that the machine-made
-names ``are labels and not descriptions'': the same code often names different things in different
-namespaces \cite{edition}. And it says that a shorter rewriting with names of its own,
+Two remarks of the edition bear on reading it. On 18 December its README added the remark on
+machine-made names quoted in \S\ref{sec:reading}: the same code often names different things in
+different namespaces \cite{edition}. And it says that a shorter rewriting with names of its own,
 \texttt{lsernau/abc-lean}, ``supersedes this edition as a place to read the proofs''. That rewriting has
 its own record (\S\ref{sec:abccheck}); \S\ref{sec:rewriting} reads its proof of the Riemann hypothesis
 beside the edition's.
@@ -369,8 +375,8 @@ contains an unconditional theorem whose type is Mathlib's \mathlib{RiemannHypoth
 \rquote{ZeroFreeHalfPlane.valDual}
 \noindent It applies a conditional theorem
 (\rloc{14-l-function-zeros/src/P/GaloisPrimeEstimates/TentProfiles/RiemannHypothesis.lean}{31}) to a
-theorem supplying its hypothesis, a structure of four fields
-\strl{14-l-function-zeros/src/P/GaloisGaussianGeometry/BaseGeometryExistence/SectionsConesFramesSeparatesData.lean}{11}.
+theorem supplying its hypothesis, a structure of four fields, which the source states at
+\rloc{14-l-function-zeros/src/P/GaloisGaussianGeometry/BaseGeometryExistence/SectionsConesFramesSeparatesData.lean}{11}.
 Their statements are those of the fields \texttt{degree}, \texttt{estimates} and \texttt{params} of the
 input bundle of Step~\ref{step:bundle}, and of its field \texttt{arith} without the Frobenius-rank
 condition.
@@ -380,17 +386,18 @@ was compiled but not separately checked. We do not trace it.
 \subsection{The shorter rewriting of the December proofs}\label{sec:abccheck}
 
 On 18 December 2026 L.~Sernau published \texttt{lsernau/abc-lean} (commit \texttt{6b1a33c1}, ``Initial
-release''), ``a shorter, readable rewriting of the Lean proofs in the release'' that ``states the
-results in standard form and proves them in one tree on Mathlib'' \staa{abc-lean/README.md}{8}. Its
-README says: ``The proof is by Alpöge et al., with Claude. The simplification is by Luke Sernau, with
-Claude'' \staa{abc-lean/README.md}{5}. Among its 287 theorems are Mathlib's \mathlib{RiemannHypothesis}, the
-generalized Riemann hypothesis for Dirichlet $L$-functions and the extended Riemann hypothesis
-\stal{abc-lean/src/Theorems/Riemann.lean}{21}; the proposition its checks compare for the first is
-Mathlib's \mathlib{RiemannHypothesis} itself \stalx{abc-lean/Statements.lean}{600}.
+release''), which its README calls ``a shorter, readable rewriting of the Lean proofs in the release''
+that ``states the results in standard form and proves them in one tree on Mathlib''
+(\alocx{abc-lean/README.md}{8}). The README says: ``The proof is by Alpöge et al., with Claude. The
+simplification is by Luke Sernau, with Claude'' (\alocx{abc-lean/README.md}{5}). Among its 287 theorems
+the source states Mathlib's \mathlib{RiemannHypothesis}, the generalized Riemann hypothesis for Dirichlet
+$L$-functions and the extended Riemann hypothesis (\aloc{abc-lean/src/Theorems/Riemann.lean}{21}); the
+proposition its checks compare for the first is Mathlib's \mathlib{RiemannHypothesis} itself
+(\alocx{abc-lean/Statements.lean}{600}).
 
 Sutherland's record of it (last updated 20 December 2026, 00:04 UTC) reports: ``Every check passes: the
 287 theorems are proved, with no axioms beyond propext, Quot.sound and Classical.choice''
-\str{sutherland-abc}. The proof was built on a machine without network access, which was then wiped;
+\cite{sutherland-abc}. The proof was built on a machine without network access, which was then wiped;
 the verdict comes from a second, clean machine that received, of \texttt{abc-lean}, only the challenge
 files (52 of the commit's 2{,}525 files); besides these it received the exports, the sources of Mathlib
 and its dependencies, and the 40 statement files of the release for the bridges. There, the challenge was built with Mathlib from source and no
@@ -399,21 +406,22 @@ Lean's paranoid and default kernels, lean4lean, nanoda, con-leche and con-ron; t
 modes of con-leche and con-ron matched every theorem; and five kernels (Lean's default and paranoid
 kernels, lean4lean, con-leche, con-ron) rechecked the whole-environment export of about 793{,}000 declarations,
 Mathlib included. ``The verdict is taken over a fixed list of 13 checks'', all of which passed
-\str{sutherland-abc}. The record's caveat: ``The statements checked are the authors'. Whether they say
+\cite{sutherland-abc}. The record's caveat: ``The statements checked are the authors'. Whether they say
 what the corresponding results in the literature say, and whether the notions defined in
 src/Definitions agree with the textbook ones, is a separate question''. For Mathlib's \mathlib{RiemannHypothesis} the statement is Mathlib's. The rewriting's README adds:
 ``Comments and citations are not checked by Lean, and no person has read the proof in full''
-\staa{abc-lean/README.md}{127}.
+(\alocx{abc-lean/README.md}{127}). By its attribution file, no person has checked the citations of the
+literature in its comments either (\alocx{abc-lean/ATTRIBUTION.md}{7}).
 
 The same record proves 40 statements of the December release in Lean from \texttt{abc-lean}'s theorems,
 by bridges checked in the same run; among them \texttt{ExtendedRiemannHypothesis}, as published, from
-\alean{Theorems.extendedRiemannHypothesis_entire}, by a bridge of 13 lines \str{sutherland-abc}. These bridges are compiled with \texttt{abc-lean}'s Lean
+\alean{Theorems.extendedRiemannHypothesis_entire}, by a bridge of 13 lines \cite{sutherland-abc}. These bridges are compiled with \texttt{abc-lean}'s Lean
 v4.36.0 and Mathlib \texttt{fc4f59e5}, while the statements were published and first verified with
 Lean v4.34.1 and Mathlib \texttt{d13f23b7}. The record compared the dependency closures of the 40
 statements under the two versions: it found differences in all 40, each traced to a change in Lean or
 Mathlib, and none, among those inspected, that changes what a statement says; it calls this ``a judgment
 made by reading both versions, not a certificate'', and keeps it outside the verification
-\str{sutherland-abc}. We have not compared the two versions ourselves. So the published statement of
+\cite{sutherland-abc}. We have not compared the two versions ourselves. So the published statement of
 project~14, as compiled with the later Mathlib, has a second Lean proof, in a separate tree that also contains
 Mathlib's Riemann hypothesis; the rewriting was written with the release's proofs as a guide
 (\S\ref{sec:rewriting}), so the two proofs are not independent in their ideas.
@@ -425,16 +433,15 @@ source patterns: \texttt{axiom}, \texttt{sorry}, \texttt{admit}, \texttt{native\
 \texttt{implemented\_by}, \texttt{extern}, \texttt{unsafe}, \texttt{\#eval}, \texttt{initialize},
 patterns for input/output, process and file calls, and options that skip kernel checking. It found
 the five \texttt{run\_cmd} sites, in \texttt{BuildAid/D1}--\texttt{D5}, each adding one namespace to
-Lean's library-suggestion deny list \stlx{src/BuildAid/D1.lean}{4}, and one declaration-copying
+Lean's library-suggestion deny list (\leanlocx{src/BuildAid/D1.lean}{4}), and one declaration-copying
 elaborator in
 \nolinkurl{Formalism/HermitianCurvature/HermitianCurvatureProofs/CutCptCopy.lean}, which adds
 declarations obtained by substitution from existing ones (through \texttt{addDecl}); the kernel checks
 such declarations like any other. The tree contains no local definition of \mathlib{RiemannHypothesis}
 or \mathlib{riemannZeta}. We also built the text index and the dependency-cone estimate of
 Appendix~\ref{app:method}. We started a build of the tree, but stopped it at about 37{,}000 of the
-175{,}187 modules; we ran no axiom check and no kernel replay. So no statement about the November tree
-in this article carries the label \sttag{proved in Lean, built and axiom-checked by us}: its kernel
-checks are those reported above.
+175{,}187 modules; we ran no axiom check and no kernel replay. So nothing in this article about the
+November tree was compiled by us: its kernel checks are those reported above.
 
 \paragraph{The readable edition.} The same text scan of the 6{,}525 files of project~14 finds none of
 the patterns, and no \texttt{run\_cmd} and no \texttt{addDecl}; the project has no \texttt{sorry}
@@ -469,12 +476,11 @@ Riemann hypothesis for all number fields, and every check of that target in the 
 passes; it implies the Riemann hypothesis. A shorter rewriting of the December proofs proves, in one
 tree, Mathlib's \mathlib{RiemannHypothesis} and a form of the extended Riemann hypothesis from which the
 published statement follows, and every check of its record passes (\S\ref{sec:abccheck}). MathDB
-records the problem as solved, on the strength of the November proof (\S\ref{sec:mathdb}). What is
-still missing is a conventional mathematical account of why the proofs work. Sections~\ref{sec:mainline}
-and~\ref{sec:map} give such an account of the December proof as far as we can reconstruct it, with the
-rewriting's account of its core (\S\ref{sec:rewriting}), and \S\S\ref{sec:top}--\ref{sec:connection}
-map the November proof. This article explains the arguments;
-it does not referee them.
+records the problem as solved, on the strength of the November proof (\S\ref{sec:mathdb}). What the
+sources cited here do not contain is a conventional mathematical account of why the proofs work.
+Sections~\ref{sec:mainline} and~\ref{sec:map} give such an account of the December proof as far as we can
+reconstruct it, with the rewriting's account of its core (\S\ref{sec:rewriting}), and
+\S\S\ref{sec:top}--\ref{sec:connection} map the November proof.
 
 \paragraph{Other public verification efforts.} Not surveyed in this article.
 

@@ -4,6 +4,17 @@ The supply hypothesis of \S\ref{sec:analytic} comes from one proposition, \lean{
 which bounds Tate--Shafarevich groups of Tate twists over a family of abelian fields. It is the place
 where the analytic half receives arithmetic input.
 
+\paragraph{The idea, as far as the sources give it.} The note gives one line of motivation for this part:
+item~11 reads ``Iwasawa tower via analogy to pigeonhole on $\mathbb F_{q^n}/\mathbb F_q$''. The classical
+proofs for curves over a finite field $\mathbb F_q$ work with the points over all the extensions
+$\mathbb F_{q^n}$ at once (Stage~B of \S\ref{sec:rewriting} recalls that upper bounds over every finite
+extension suffice). In our reading, the fields $E$ of Statement~\ref{st:vwin} below, which climb a
+cyclotomic tower as the scale $x$ grows, play the part of those extensions, and the bound on $\text{Ш}^1$
+is what the source asks of each of them. Item~17 of the note names the obstacle: the classes in
+$H^1(\mathcal O_E[1/\ell],\mathbb Q_\ell/\mathbb Z_\ell(-e))$ ``that we couldn't kill by twisting'', for which
+it fights for ``a significant weakening of Vandiver''. The note says no more about this part, and we
+cannot say in conventional terms why such a bound supplies the families of \S\ref{sec:analytic}.
+
 \subsection{The statement}
 
 \leanquote{UpperTheory.Top.VWin}
@@ -24,12 +35,12 @@ The groups are defined in \texttt{Formalism/GaloisCohomology/Statement.lean}. Fo
 a prime $\ell$ and the set $S$ of places of $F$ above $\ell$, an \lean{Formalism.GaloisCohomology.LData}
 records the Galois group $G_S$ of the maximal extension unramified outside $S$, decomposition data at
 $S$, and the $\ell$-adic cyclotomic character
-\stl{src/Formalism/GaloisCohomology/Statement.lean}{54}. The coefficient module is
+(\leanloc{src/Formalism/GaloisCohomology/Statement.lean}{54}). The coefficient module is
 $\mathbb Q_\ell/\mathbb Z_\ell$ with $G_S$ acting through the cyclotomic character to the power
 $-e$:
 \leanquote{Formalism.GaloisCohomology.qzTw}
 \noindent and \lean{Formalism.GaloisCohomology.Sha} is the kernel of localization at $S$ in
-$H^1$ \stl{src/Formalism/GaloisCohomology/Statement.lean}{75}, measured by its
+$H^1$ (\leanloc{src/Formalism/GaloisCohomology/Statement.lean}{75}), measured by its
 $\mathbb Z_\ell$-length:
 \leanquote{Formalism.GaloisCohomology.shaLen}
 
@@ -46,41 +57,39 @@ number field $E$ of type \texttt{IsChiField} $\psi\ e(x)\ q\ d$:
 \]
 The inequality holds for every finite set $S$ of primes and for every choice of an algebraic
 closure and family of local data \texttt{LData}. Each indicated length is finite for every prime
-$\ell$ and every $1\le e<t$.
-\stl{src/Development/AutomorphicArithmetic/CharacterBoxes/ExistsPageN.lean}{44}
+$\ell$ and every $1\le e<t$. The source states this at
+\leanloc{src/Development/AutomorphicArithmetic/CharacterBoxes/ExistsPageN.lean}{44}.
 \end{statement}
 
 The fields $E$ of type \texttt{IsChiField} are subfields of $\mathbb Q(\zeta_N)$, with $2^{e+2}$, the
 conductor of $\psi$, $q$ and $d$ dividing $N$, cut out by the conditions $a\equiv\pm1\pmod{2^{e+2}}$,
 $\psi(a)=1$ and $\bigl(\frac aq\bigr)=\bigl(\frac ad\bigr)=1$ on $a\in(\mathbb Z/N)^\times$. As $x$
-grows, $e(x)$ grows like $(2+8\varepsilon)\log_2 x$, so these fields climb the cyclotomic
-$\mathbb Z_2$-tower, twisted by $\psi$ and by two quadratic characters \sti. The note describes an
-Iwasawa tower chosen by analogy with $\mathbb F_{q^n}/\mathbb F_q$ \sta{11} and a precise choice of
-the tower \sta{19}; the classes in $H^1(\mathcal O_E[1/\ell],\mathbb Q_\ell/\mathbb Z_\ell(-e))$ that
-cannot be removed by twisting, and a ``significant weakening of Vandiver'', are item 17 \sta{17}.
-Statement~\ref{st:vwin} controls the $\log\ell$-weighted sum of lengths of the localization kernels
-in these $H^1$ groups over primes $\ell$ and twists $1\le e<t$. We compare this localization-kernel
-bound with item 17 \sti. How this relates to known results on these groups is question~Q5. (For background on Ш$^1$ and
+grows, $e(x)$ grows like $(2+8\varepsilon)\log_2 x$, so, in our reading, these fields climb the
+cyclotomic $\mathbb Z_2$-tower, twisted by $\psi$ and by two quadratic characters. Item~19 of the note
+is a ``precise choice of the Iwasawa tower''. Statement~\ref{st:vwin} controls the $\log\ell$-weighted
+sum of lengths of the localization kernels in these $H^1$ groups over primes $\ell$ and twists
+$1\le e<t$; that this is the bound on the classes of item~17 is our reading. How it relates to known
+results on these groups we have not determined. (For background on Ш$^1$ and
 Poitou--Tate duality see \cite[Ch.~VIII]{nsw}; for Vandiver's conjecture, \cite[§8.3]{washington}.)
 
 \subsection{How the tree proves the window bound}
 
 \leanquote{UpperTheory.One.vwin_of_row}
 \noindent The proof goes through \lean{UpperTheory.One.Join.automorphic_window_of_inputs}
-\stl{src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/TopMainZj.lean}{71}
+(\leanloc{src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/TopMainZj.lean}{71})
 and \lean{UpperTheory.V.v_window_of_literal_automorphy_n}, whose hypothesis is a structure of four
 propositions:
 \leanquote{GlobalTheory.Mem.LiteralAutomorphy.LiteratureRankNHypothesis}
 \noindent These are filled from the Galois-representation theorem \lean{UpperTheory.GalStar.Row0b}
 (through the structure \lean{UpperTheory.LiteratureTheorems.OpenImageCondition}, whose single field is
 the same proposition), from the base-change theorem \lean{UpperTheory.BaseChangeIdentities.baseChangeN}
-\stl{src/Development/AutomorphicArithmetic/Foundations/BaseChangeIdentities/DefiniteNHolds.lean}{5}
+(\leanloc{src/Development/AutomorphicArithmetic/Foundations/BaseChangeIdentities/DefiniteNHolds.lean}{5})
 and from theorems of the tree on local representation theory, Galois cohomology and CM abelian
 varieties. The final step is
 \lean{UpperTheory.V.HV.DescentVanishingReductions.v_window_of_automorphy_csd_ss_mono_odd}
-\stl{src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/WindowBoundOfLiteratureLevel.lean}{30},
+(\leanloc{src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/ThresholdArguments/DenseThresholdCases/WindowBoundOfLiteratureLevel.lean}{30}),
 and the next call is to
 \lean{UpperTheory.V.HV.DescentVanishingReductions.published_hypotheses_from_patching_alt}, which
 assembles the input record \lean{UpperTheory.V.Af.HypothesesH'}. The surrounding directory names
-(\texttt{ModularityArgument}, \texttt{AutomorphyLifting}, \texttt{PatchingModules}) suggest a
-Taylor--Wiles-style interpretation \sti; we have not traced it further.
+(\texttt{ModularityArgument}, \texttt{AutomorphyLifting}, \texttt{PatchingModules}) suggest, in our
+reading, a Taylor--Wiles-style argument; we have not traced it further.

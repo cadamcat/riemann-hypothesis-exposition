@@ -6,14 +6,14 @@ The four developments stay apart: no statement about one is carried over to anot
 
 \subsection{The November tree and project 14}\label{sec:compare14}
 
-A reader might take the readable edition for the November proof under new names. It is not: its
+A reader might take the readable edition for the November proof under other names. It is not: its
 statement and toolchain differ from those of the November tree, and so does its main line from the
 Galois closure (Step~\ref{step:galois}) down (Table~\ref{tab:compare}); and the November note describes
 only the November proof. We cannot compare the two at the level of declarations: the November tree uses
-the author's names, the December release coded names, and the edition's names are new, so a shared name
-in the two sources would show nothing. We have made no systematic comparison of the two sources'
-statements. The comparison below is between the main lines as stated, together with the one shared piece
-that a search of the November tree for a few text patterns of the December main line found \sti.
+the author's names, the December release coded names, and the edition's names are its own, so a shared
+name in the two sources would show nothing. We have made no systematic comparison of the two sources'
+statements. The comparison below, which is our reading, is between the main lines as stated, together with the one
+shared piece that a search of the November tree for a few text patterns of the December main line found.
 
 \begin{table}[htbp]
 \centering\small
@@ -29,7 +29,7 @@ Prime sum & $\sum\Lambda(n)(x/n-1)-x\log x+(1+\gamma)x$ and twists by characters
 Criterion & a one-sided bound $\le x^{\theta}$ on windows $[Y,Y^{1+\delta}]$ gives zero-freeness for $\operatorname{Re}s>\theta$ (Statement~\ref{st:landau}) & a one-sided bound with error $x^{-\delta}$ for every Frobenius class gives zero-freeness for $\operatorname{Re}s>1-\delta$ (Step~\ref{step:criterion})\\
 Arithmetic input & bounds for $\text{Ш}^1$ of Tate twists over layers of the cyclotomic $\mathbb Z_2$-tower; families tied by a slope condition & an arithmetic Gaussian geometry with an Arakelov degree, and four quantitative conditions on data attached to $L$\\
 Deep inputs on the traced line & Galois representations for polarized cuspidal representations, local Langlands for $\mathrm{GL}_n$, theta lifts between unitary groups (\S\ref{sec:automorphic}) & none of these; no statement on the traced line mentions automorphic representations, unitary groups, theta lifts or Galois cohomology\\
-Size of the proof & import closure of the kernel file: 175{,}179 of 175{,}187 modules (Appendix~\ref{app:method}) & 3{,}707 modules imported by the proof file \str{sutherland-p14}\\
+Size of the proof & import closure of the kernel file: 175{,}179 of 175{,}187 modules (Appendix~\ref{app:method}) & 3{,}707 modules imported by the proof file, by the record \cite{sutherland-p14}\\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -37,9 +37,9 @@ Size of the proof & import closure of the kernel file: 175{,}179 of 175{,}187 mo
 \paragraph{A shared piece: the functional equation of $\zeta_K$.} The November tree also proves the
 functional equation of the Dedekind zeta function of every number field, as the case of the trivial
 Hecke character: \lean{GroundTheory.Global.completedDedekindZeta} is the completed $L$-function of the
-trivial Hecke character \stl{src/GroundTheory/GlobalFields/TateThesis/DedekindContinuation.lean}{49},
+trivial Hecke character (\leanloc{src/GroundTheory/GlobalFields/TateThesis/DedekindContinuation.lean}{49}),
 and \lean{GroundTheory.Global.completedDedekindZeta_one_sub}
-\stl{src/GroundTheory/GlobalFields/TateThesis/DedekindContinuation.lean}{181} states
+(\leanloc{src/GroundTheory/GlobalFields/TateThesis/DedekindContinuation.lean}{181}) states
 $\xi_K(1-s)=\xi_K(s)$ for $s\ne0,1$. It also uses the normalizing function of
 Step~\ref{step:reduction}, $|d_K|^{-s/2}(\Gamma_{\mathbb R}(s)^{r_1}\Gamma_{\mathbb C}(s)^{r_2})^{-1}$,
 with the same three facts: it is entire
@@ -64,15 +64,16 @@ bound for a prime sum with nonnegative weights, with a power saving, and both tu
 zero-free half-plane by positivity. And both supply the bound with degree or slope inequalities: in the
 November tree through the slope data of the predicate \lean{Formalism.MainNotions.ChainTied}
 (\S\ref{sec:analytic}), in the December release through the axioms of an Arakelov degree, one of which
-has the shape of Bost's slope inequality (Step~\ref{step:bundle}). Remark item 13 names the Bost slope
-inequality among the ingredients of the November proof \sta{13}. The resemblance is one of shape.
+has the shape of Bost's slope inequality (Step~\ref{step:bundle}). Item~13 of the note names the Bost
+slope inequality among the ingredients of the November proof. The resemblance is one of shape, and seeing it
+is our reading.
 
 The differences are larger. The November tree reaches its bound through automorphic forms on unitary
 groups and Galois cohomology over cyclotomic towers; the traced main line of the December proof does
 not. The note's central idea for the November proof, a chain of theta lifts of length about $\sqrt X$
-mimicking Stepanov's multiplicity \sta{8}, has no visible counterpart in the December main line. The
-December core has the shape of an upper-bound argument for primes with a given Frobenius, carried out
-with degrees on a new kind of geometric object (Step~\ref{step:bundle}). Whether, from the Galois closure
+mimicking Stepanov's multiplicity (item~8 of the note), has no visible counterpart in the December main
+line. The December core has the shape of an upper-bound argument for primes with a given Frobenius,
+carried out with degrees on an axiomatically defined geometric object (Step~\ref{step:bundle}). Whether, from the Galois closure
 down, it is a different proof or the same idea in another form is a question for the mathematical
 reading that MathDB's caveat asks for. The two rewritings, read next, make the contrast sharper without
 settling it.
@@ -82,34 +83,36 @@ settling it.
 \paragraph{\texttt{grh-lean} and the November tree.} The shorter November proof calls itself ``a shorter
 rewriting'' of the November proof that ``follows that proof's method; many steps are proved by other
 arguments, and parts of it, mostly background material, were ported from there and then rewritten''
-\stga{grh-lean/grh/README.md}{10}. We read its reading guide and the statements of its top files, in
+(\glocx{grh-lean/grh/README.md}{10}). We read its reading guide and the statements of its top files, in
 the folder \texttt{grh/}. Its five theorems are derived from one, for every Dirichlet character
 (\glocx{grh-lean/grh/src/Main.lean}{5}):
 \gquote{New.grh}
 \noindent where \glean{DirichletLNonvanishingRightOfHalf} is the statement that $L(s,\chi)\ne0$ for
-$\operatorname{Re}s>\frac12$, except at the pole \stgl{grh-lean/grh/src/Statements.lean}{6}. The proof
+$\operatorname{Re}s>\frac12$, except at the pole (\gloc{grh-lean/grh/src/Statements.lean}{6}). The proof
 (\glocs{New/Reduction/OneSidedBound.lean}{239}) applies a one-sided criterion,
-\glean{New.LFunction_ne_zero_of_primeRemainder_le} \stgl{grh-lean/grh/src/New/Reduction/Zeros/Criterion.lean}{37}:
+\glean{New.LFunction_ne_zero_of_primeRemainder_le} (\gloc{grh-lean/grh/src/New/Reduction/Zeros/Criterion.lean}{37}):
 an eventual upper bound $R_q(x)\le x^{\beta-1}$, for every prime $d$ in a residue class, excludes zeros of
 the $L(s,\psi)$, $\psi\bmod q$, in $\operatorname{Re}s>\beta$. Here
 $R_q(x)=\sum_{n\le x,\,n\equiv1\,(q)}\Lambda(n)\bigl(1-(\tfrac nd)\bigr)\bigl(\tfrac1n-\tfrac1x\bigr)-\frac{\log x}{\varphi(q)}-c_q$
-\stgas{New/Reduction/Zeros/Criterion.lean}{13}. The bound is
+(\glocs{New/Reduction/Zeros/Criterion.lean}{13}). The bound is
 \gquote{New.eventually_primeRemainder_natCast_le}
 \noindent for the modulus $q_0$ and the prime $d$ of the parameters, and it comes from the main inequality:
 \gquote{New.star_inequality}
 \noindent Here $m$, the number of lifts, lies between $\sqrt x$ and $2\sqrt x$
-\stglx{grh-lean/grh/src/New/Reduction/Data/AdmissibleData.lean}{114}, and ``rem'' is the sum of the prime
-sums at a set of places less their expected values \stga{grh-lean/grh/GUIDE.md}{45}. The main inequality
-bounds ``one covolume, corrected by an index'' from both sides \stgas{New/Reduction/MainInequality.lean}{7},
-by three theorems \stga{grh-lean/grh/GUIDE.md}{13} about theta lifts between definite hermitian spaces
-over a CM field \stga{grh-lean/grh/GUIDE.md}{34}, and its literature note places it among ``bounds for sums over primes by
-size against divisibility'' \stgas{New/Reduction/MainInequality.lean}{71}. This has the shape of the November tree's
+(\glocx{grh-lean/grh/src/New/Reduction/Data/AdmissibleData.lean}{114}), and, in the guide's words, ``rem''
+is the sum of the prime sums at a set of places less their expected values
+(\glocx{grh-lean/grh/GUIDE.md}{45}). By its comment, the main inequality bounds ``one covolume, corrected
+by an index'' from both sides (\glocs{New/Reduction/MainInequality.lean}{7}), by three theorems
+(\glocx{grh-lean/grh/GUIDE.md}{13}) about theta lifts between definite hermitian spaces over a CM field
+(\glocx{grh-lean/grh/GUIDE.md}{34}), and its literature note places it among ``bounds for sums over primes
+by size against divisibility'' (\glocs{New/Reduction/MainInequality.lean}{71}). In our reading, this has
+the shape of the November tree's
 main line: a one-sided bound for a twisted prime sum of the form $\sum\Lambda(n)(1/n-1/x)$, which is
 the November sum $\sum\Lambda(n)(x/n-1)$ divided by $x$ (\S\ref{sec:analytic}), turned into
 zero-freeness by a criterion, and obtained through theta lifts between unitary groups
 (\S\ref{sec:theta}); and its
 number of lifts, about $\sqrt x$, is the ``chain of about $\sqrt X$ theta lifts'' of the note
-\sta{8} \sti. We have not compared its declarations with those of the November tree.
+(item~8). We have not compared its declarations with those of the November tree.
 
 \paragraph{\texttt{abc-lean} and project 14.} \S\ref{sec:rewriting} reads the rewriting of the December
 proofs, and Table~\ref{tab:rewriting} sets its steps beside those of project~14: the outer steps have the
@@ -117,15 +120,15 @@ same roles and, where we compared them, the same mathematics; the cores have the
 of the same shape, but we have not matched them.
 
 \paragraph{Between the two rewritings.} They share an outer tool: \texttt{abc-lean} says that its first
-outline of Landau's lemma followed \texttt{grh-lean} \staa{abc-lean/ATTRIBUTION.md}{7}, and both turn a
+outline of Landau's lemma followed \texttt{grh-lean} (\alocx{abc-lean/ATTRIBUTION.md}{7}), and both turn a
 one-sided bound for primes into a zero-free half-plane by positivity. \texttt{grh-lean} places its core, a covolume of theta lifts corrected by an index and bounded from
 both sides (\glocs{New/Reduction/MainInequality.lean}{7}), among earlier bounds for sums over primes
-``by size against divisibility'' \stgas{New/Reduction/MainInequality.lean}{71}. \texttt{abc-lean}
+``by size against divisibility'' (\glocs{New/Reduction/MainInequality.lean}{71}). \texttt{abc-lean}
 describes its core as a height on a filtration cone, ``bounded in two ways''
-\staas{New/Zeta/CastelnuovoSeveri.lean}{21}, with a product formula ``of the type of Liouville's''
-\staas{New/Zeta/LocalGain.lean}{28}. That both cores have the shape of size against divisibility is
-our reading \sti. Beyond that we see nothing in
-common: theta lifts on unitary groups and Galois representations in the one, an axiomatically obtained
-space of filtrations with an Arakelov-type height in the other \sti. Which of the two cores, if either,
-admits a conventional proof is the open question that MathDB's caveat points to.
+(\alocs{New/Zeta/CastelnuovoSeveri.lean}{21}), with a product formula ``of the type of Liouville's''
+(\alocs{New/Zeta/LocalGain.lean}{28}). That both cores have the shape of size against divisibility is
+our reading. Beyond that we see nothing in common: theta lifts on unitary groups and Galois
+representations in the one, an axiomatically obtained space of filtrations with an Arakelov-type height
+in the other. Which of the two cores, if either, admits a conventional proof is the question that
+MathDB's caveat points to.
 

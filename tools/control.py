@@ -81,9 +81,11 @@ def main():
             open(qf, 'w', encoding='utf-8').write(t.replace(' ', '  ', 1))
             expected.append(f'{code} {q}')
         # wrong line numbers: move a declaration-start location to the next line that starts none
-        for macro, code, src, shown in (('stl', 'LOC', lq.SRC, 'src/'),
-                                        ('strl', 'RLOC', os.path.join(lq.RE_SRC, 'src'), lq.RE_PREFIX + 'src/')) + tuple(
-                ('st' + a + 'l', c + 'LOC', root_, prefix) for a, c, _, _, prefix, root_ in rw):
+        # (version 1.4: the status-label macros \stl, \strl, ... are gone; the faults go on \leanloc, \rloc,
+        # \aloc and \gloc, which must start a declaration)
+        for macro, code, src, shown in (('leanloc', 'LOC', lq.SRC, 'src/'),
+                                        ('rloc', 'RLOC', os.path.join(lq.RE_SRC, 'src'), lq.RE_PREFIX + 'src/')) + tuple(
+                (a + 'loc', c + 'LOC', root_, prefix) for a, c, _, _, prefix, root_ in rw):
             _, m = first(r'\\' + macro + r'\{([^}]*)\}\{(\d+)\}', secs)
             path, ln = m.group(1), int(m.group(2))
             plain = path.replace('\\_', '_')

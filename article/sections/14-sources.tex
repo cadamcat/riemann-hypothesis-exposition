@@ -19,9 +19,9 @@ as their authors' claims.
 
 \paragraph{Contributions of this article.}
 \begin{itemize}
-\item \emph{New in this version.} An account of the main line of the readable edition's proof of the
-  extended Riemann hypothesis in nine steps, each with its statement, a conventional explanation where
-  we can give one, and a label (\S\ref{sec:mainline}); in particular, our reading of the one-sided
+\item An account of the main line of the readable edition's proof of the extended Riemann hypothesis
+  in nine steps, each with its statement, a conventional explanation where we can give one, and where
+  each part comes from (\S\ref{sec:mainline}); in particular, our reading of the one-sided
   Frobenius-weighted prime-sum bound and of its main term $\frac4{|G|}\log q$, and of how the Lean proof
   turns one-sided bounds into a zero-free half-plane.
 \item The map from those steps to 65 declarations of the edition, each located at file and line
@@ -40,7 +40,7 @@ as their authors' claims.
 \item A reading of the main line of the shorter November proof \texttt{grh-lean} from its guide and its
   top statements, with its number of theta lifts, between $\sqrt x$ and $2\sqrt x$, set beside the note
   (\S\ref{sec:rewritings}).
-\item The observation that the readable edition is not the November tree under new names (its
+\item The observation that the readable edition is not the November tree under other names (its
   statement, toolchain and main line from the Galois closure down differ), with a comparison of the two
   main lines and the one shared piece we found, the functional equation of $\zeta_K$
   (\S\ref{sec:compare}); and the observation that project~14 contains,
@@ -62,17 +62,27 @@ as their authors' claims.
   (Appendix~\ref{app:method}).
 \end{itemize}
 
-\paragraph{Changes since version 1.2.0.} \S\ref{sec:status} replaces the verification section: it
-reports the final state of the November record (all checks finished), the shorter proof, the December
-release and its readable edition with the checks of project~14, MathDB's evidence review, and exactly
-what we checked ourselves (a text scan and indexes; a build of the November tree that we stopped; a new
-bridge lemma). Sections~\ref{sec:mainline}, \ref{sec:map} and~\ref{sec:compare} are new; in them,
+\paragraph{Changes in version 1.4.} Version 1.4 drops the bracketed status labels of version 1.3 and
+says in each sentence where a statement comes from; what was checked, by whom and how, and what we did,
+is stated once in \S\ref{sec:general} and in full in \S\ref{sec:status}. The paragraphs on how far we
+read moved to \S\ref{sec:nocounterpart}, and the analogy with Stepanov's method in \S\ref{sec:mainline}
+moved ahead of the steps it explains. Short paragraphs giving the picture behind a step, in the sources'
+own words where they have any, open Stage~D of \S\ref{sec:rewriting}, \S\ref{sec:window} and
+\S\ref{sec:automorphic}. Sentences naming earlier and parallel work that the sources record were added to
+\S\ref{sec:general}, \S\ref{sec:mathdb} and \S\ref{sec:joint}. Wording that would
+date was replaced by dates. Facts, numbers, credits and limitations are those of version 1.3.
+
+\paragraph{Changes in version 1.3.} \S\ref{sec:status} replaced the verification section: it reports the
+final state of the November record (all checks finished), the shorter proof, the December release and its
+readable edition with the checks of project~14, MathDB's evidence review, and exactly what we checked
+ourselves (a text scan and indexes; a build of the November tree that we stopped; a bridge lemma).
+Sections~\ref{sec:mainline}, \ref{sec:map} and~\ref{sec:compare} were added; in them,
 \S\ref{sec:rewriting} and \S\ref{sec:rewritings} read the two shorter rewritings, and
-\S\ref{sec:abccheck} reports the record of \texttt{abc-lean}. The status
-labels now distinguish six kinds of source (\S\ref{sec:reading}). The title, abstract,
-\S\S\ref{sec:general}--\ref{sec:reading}, this section and Appendix~\ref{app:method} are updated; the map
-of the November tree (\S\S\ref{sec:top}--\ref{sec:remark}) is unchanged apart from its labels and section
-numbers. The film describes version~1.2.
+\S\ref{sec:abccheck} reports the record of \texttt{abc-lean}. The title, abstract,
+\S\S\ref{sec:general}--\ref{sec:reading}, this section and Appendix~\ref{app:method} were updated; the map
+of the November tree (\S\S\ref{sec:top}--\ref{sec:remark}) was unchanged apart from its status labels and
+section numbers. The film
+describes version~1.2.
 
 \paragraph{Earlier changes.} Version 1.1.0 added the kernel checks of an independent verification record
 \cite{sutherland}, its Robin--Lagarias check and a context paragraph. Version 1.2.0 added the joint
